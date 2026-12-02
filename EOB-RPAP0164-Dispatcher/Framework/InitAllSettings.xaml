@@ -192,14 +192,23 @@
               <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
-          <ui:ReadRange Range="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[dt_Assets]" DisplayName="Read range (Assets sheet)" sap:VirtualizedContainerService.HintSize="540.6666666666666,120" sap2010:WorkflowViewState.IdRef="ReadRange_3" SheetName="Assets" WorkbookPath="[in_ConfigFile]" />
+          <ui:ReadRange Range="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[dt_Assets]" DisplayName="Read asset mappings from Settings" sap:VirtualizedContainerService.HintSize="540.6666666666666,120" sap2010:WorkflowViewState.IdRef="ReadRange_3" SheetName="Settings" WorkbookPath="[in_ConfigFile]" />
+          <If Condition="[Not dt_Assets.Columns.Contains(&quot;Asset&quot;)]" DisplayName="Use Legacy Assets Sheet When Needed" sap:VirtualizedContainerService.HintSize="540.6666666666666,210" sap2010:WorkflowViewState.IdRef="If_LegacyAssetsSheet">
+            <If.Then>
+              <Sequence DisplayName="Read Legacy Asset Mappings" sap:VirtualizedContainerService.HintSize="416,160" sap2010:WorkflowViewState.IdRef="Sequence_LegacyAssetMappings">
+                <ui:ReadRange Range="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[dt_Assets]" DisplayName="Read range (Legacy Assets sheet)" sap:VirtualizedContainerService.HintSize="382,120" sap2010:WorkflowViewState.IdRef="ReadRange_LegacyAssets" SheetName="Assets" WorkbookPath="[in_ConfigFile]" />
+              </Sequence>
+            </If.Then>
+          </If>
           <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dt_Assets]" DisplayName="For each asset row" sap:VirtualizedContainerService.HintSize="540.6666666666666,796.6666666666666" sap2010:WorkflowViewState.IdRef="ForEachRow_3">
             <ui:ForEachRow.Body>
               <ActivityAction x:TypeArguments="sd:DataRow">
                 <ActivityAction.Argument>
                   <DelegateInArgument x:TypeArguments="sd:DataRow" Name="Row" />
                 </ActivityAction.Argument>
-                <TryCatch DisplayName="Try retrieving asset from Orchestrator" sap:VirtualizedContainerService.HintSize="506.6666666666667,584" sap2010:WorkflowViewState.IdRef="TryCatch_3">
+                <If Condition="[Not String.IsNullOrWhiteSpace(row(&quot;Name&quot;).ToString) AndAlso Not String.IsNullOrWhiteSpace(row(&quot;Asset&quot;).ToString) AndAlso (Not dt_Assets.Columns.Contains(&quot;AssetType&quot;) OrElse String.Equals(row(&quot;AssetType&quot;).ToString.Trim, &quot;Asset&quot;, StringComparison.OrdinalIgnoreCase))]" DisplayName="Process configured asset rows" sap:VirtualizedContainerService.HintSize="506.6666666666667,900" sap2010:WorkflowViewState.IdRef="If_ConfiguredAssetRow">
+                  <If.Then>
+                    <TryCatch DisplayName="Try retrieving asset from Orchestrator" sap:VirtualizedContainerService.HintSize="506.6666666666667,584" sap2010:WorkflowViewState.IdRef="TryCatch_3">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -270,7 +279,9 @@
                       </ActivityAction>
                     </Catch>
                   </TryCatch.Catches>
-                </TryCatch>
+                    </TryCatch>
+                  </If.Then>
+                </If>
               </ActivityAction>
             </ui:ForEachRow.Body>
             <sap:WorkflowViewStateService.ViewState>

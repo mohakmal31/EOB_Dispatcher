@@ -535,11 +535,13 @@
                                     <x:Boolean x:Key="IsPinned">False</x:Boolean>
                                   </scg:Dictionary>
                                 </sap:WorkflowViewStateService.ViewState>
-                                <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="RPAP0164_TempFolderLocation" CacheStrategy="None" DisplayName="Get Asset" FolderPath="VA/AIPO/RPAP0164" sap:VirtualizedContainerService.HintSize="502,176.66666666666666" sap2010:WorkflowViewState.IdRef="GetRobotAsset_7">
-                                  <ui:GetRobotAsset.Value>
-                                    <OutArgument x:TypeArguments="x:String">[tmpFolderLocation]</OutArgument>
-                                  </ui:GetRobotAsset.Value>
-                                </ui:GetRobotAsset>
+                                <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="Get Temp Folder Asset From Settings" sap:VirtualizedContainerService.HintSize="502,177.33333333333334" sap2010:WorkflowViewState.IdRef="Invoke_GetTempFolderFromSettings" UnSafe="False" WorkflowFileName="Framework\GetAssetFromSettings.xaml">
+                                  <ui:InvokeWorkflowFile.Arguments>
+                                    <InArgument x:TypeArguments="x:String" x:Key="in_ConfigFile">[configFileLocation]</InArgument>
+                                    <InArgument x:TypeArguments="x:String" x:Key="in_AssetSettingName">RPAP0164_TempFolderLocation</InArgument>
+                                    <OutArgument x:TypeArguments="x:String" x:Key="out_AssetValue">[tmpFolderLocation]</OutArgument>
+                                  </ui:InvokeWorkflowFile.Arguments>
+                                </ui:InvokeWorkflowFile>
                                 <ui:GetCurrentJobInfo DisplayName="Get Current Job Info" sap:VirtualizedContainerService.HintSize="502,57.333333333333336" sap2010:WorkflowViewState.IdRef="GetCurrentJobInfo_1" Result="[jobData]" />
                                 <Assign sap:VirtualizedContainerService.HintSize="502,117.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_40">
                                   <Assign.To>
@@ -833,11 +835,14 @@
                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                 </scg:Dictionary>
                               </sap:WorkflowViewStateService.ViewState>
-                              <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="COMMON_GRAPH_TenantID" CacheStrategy="None" DisplayName="Get Asset" FolderPath="VA/AIPO/RPAP0164" sap:VirtualizedContainerService.HintSize="580.6666666666666,176.66666666666666" sap2010:WorkflowViewState.IdRef="GetRobotAsset_2">
-                                <ui:GetRobotAsset.Value>
+                              <Assign sap:VirtualizedContainerService.HintSize="580.6666666666666,108" sap2010:WorkflowViewState.IdRef="Assign_TenantFromSettings">
+                                <Assign.To>
                                   <OutArgument x:TypeArguments="x:String">[vTenantName]</OutArgument>
-                                </ui:GetRobotAsset.Value>
-                              </ui:GetRobotAsset>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">[Config(&quot;COMMON_GRAPH_TenantID&quot;).ToString]</InArgument>
+                                </Assign.Value>
+                              </Assign>
                               <Sequence DisplayName="Send Email" sap:VirtualizedContainerService.HintSize="580.6666666666666,1992" sap2010:WorkflowViewState.IdRef="Sequence_33">
                                 <Sequence.Variables>
                                   <Variable x:TypeArguments="ui:CurrentJobInfo" Name="jobData" />
@@ -952,7 +957,7 @@ Replace("{{ExceptionModule}}", vExceptionModule).
 Replace("{{Impact}}", Config("RPAP0164_SystemExceptionImpactMessageDispatcher").ToString)]</InArgument>
                                         </Assign.Value>
                                       </Assign>
-                                      <v:SendEmail sap:VirtualizedContainerService.HintSize="478.6666666666667,799.3333333333334" sap2010:WorkflowViewState.IdRef="SendEmail_1" in_AppSecret="COMMON_GRAPH_Secret" in_ApplicationID="COMMON_GRAPH_ApplicationID" in_AutomationID="RPAP0164" in_EmailBody="[in_EmailBody]" in_EmailFormatHTML="True" in_EmailFrom="COMMON_GRAPH_EmailAccount" in_EmailSubject="[in_EmailSubject]" in_EmailTo="[vDistroList]" in_MSGraphConnectionDelay="30000" in_TenantID="COMMON_GRAPH_TenantID" out_Status="[out_Status]" out_StatusMessage="[out_StatusMessage]">
+                                      <v:SendEmail sap:VirtualizedContainerService.HintSize="478.6666666666667,799.3333333333334" sap2010:WorkflowViewState.IdRef="SendEmail_1" in_AppSecret="[Config(&quot;RPAP0164_GraphSecretAssetName&quot;).ToString]" in_ApplicationID="[Config(&quot;RPAP0164_GraphApplicationIdAssetName&quot;).ToString]" in_AutomationID="[Config(&quot;RPAP0164_EmailSetting_AutomationID&quot;).ToString]" in_EmailBody="[in_EmailBody]" in_EmailFormatHTML="True" in_EmailFrom="[Config(&quot;RPAP0164_GraphEmailAccountAssetName&quot;).ToString]" in_EmailSubject="[in_EmailSubject]" in_EmailTo="[vDistroList]" in_MSGraphConnectionDelay="[Convert.ToInt32(Config(&quot;RPAP0164_MSGraphConnectionDelay&quot;))]" in_TenantID="[Config(&quot;RPAP0164_GraphTenantIdAssetName&quot;).ToString]" out_Status="[out_Status]" out_StatusMessage="[out_StatusMessage]">
                                         <v:SendEmail.in_EmailBCC>
                                           <InArgument x:TypeArguments="x:String">
                                             <Literal x:TypeArguments="x:String" Value="" />
@@ -1097,7 +1102,7 @@ Replace("{{ExceptionModule}}", vExceptionModule).
 Replace("{{Impact}}", vImpact)]</InArgument>
                                         </Assign.Value>
                                       </Assign>
-                                      <v:SendEmail sap:VirtualizedContainerService.HintSize="478.6666666666667,799.3333333333334" sap2010:WorkflowViewState.IdRef="SendEmail_2" in_AppSecret="COMMON_GRAPH_Secret" in_ApplicationID="COMMON_GRAPH_ApplicationID" in_AutomationID="RPAP0164" in_EmailBody="[in_EmailBody]" in_EmailFormatHTML="True" in_EmailFrom="COMMON_GRAPH_EmailAccount" in_EmailSubject="[in_EmailSubject]" in_EmailTo="[vDistroList]" in_MSGraphConnectionDelay="30000" in_TenantID="COMMON_GRAPH_TenantID" out_Status="[out_Status]" out_StatusMessage="[out_StatusMessage]">
+                                      <v:SendEmail sap:VirtualizedContainerService.HintSize="478.6666666666667,799.3333333333334" sap2010:WorkflowViewState.IdRef="SendEmail_2" in_AppSecret="[Config(&quot;RPAP0164_GraphSecretAssetName&quot;).ToString]" in_ApplicationID="[Config(&quot;RPAP0164_GraphApplicationIdAssetName&quot;).ToString]" in_AutomationID="[Config(&quot;RPAP0164_EmailSetting_AutomationID&quot;).ToString]" in_EmailBody="[in_EmailBody]" in_EmailFormatHTML="True" in_EmailFrom="[Config(&quot;RPAP0164_GraphEmailAccountAssetName&quot;).ToString]" in_EmailSubject="[in_EmailSubject]" in_EmailTo="[vDistroList]" in_MSGraphConnectionDelay="[Convert.ToInt32(Config(&quot;RPAP0164_MSGraphConnectionDelay&quot;))]" in_TenantID="[Config(&quot;RPAP0164_GraphTenantIdAssetName&quot;).ToString]" out_Status="[out_Status]" out_StatusMessage="[out_StatusMessage]">
                                         <v:SendEmail.in_EmailBCC>
                                           <InArgument x:TypeArguments="x:String">
                                             <Literal x:TypeArguments="x:String" Value="" />
@@ -1219,7 +1224,7 @@ Replace("{{ItemsFailed}}", failedItemsProcessed.ToString).
 Replace("{{RunDuration}}", (DateTime.Now-processStartTime).ToString)]</InArgument>
                                           </Assign.Value>
                                         </Assign>
-                                        <v:SendEmail sap:VirtualizedContainerService.HintSize="478.6666666666667,799.3333333333334" sap2010:WorkflowViewState.IdRef="SendEmail_3" in_AppSecret="COMMON_GRAPH_Secret" in_ApplicationID="COMMON_GRAPH_ApplicationID" in_AutomationID="RPAP0164" in_EmailBody="[in_EmailBody]" in_EmailFormatHTML="True" in_EmailFrom="COMMON_GRAPH_EmailAccount" in_EmailSubject="[in_EmailSubject]" in_EmailTo="[vDistroList]" in_MSGraphConnectionDelay="30000" in_TenantID="COMMON_GRAPH_TenantID" out_Status="[out_Status]" out_StatusMessage="[out_StatusMessage]">
+                                        <v:SendEmail sap:VirtualizedContainerService.HintSize="478.6666666666667,799.3333333333334" sap2010:WorkflowViewState.IdRef="SendEmail_3" in_AppSecret="[Config(&quot;RPAP0164_GraphSecretAssetName&quot;).ToString]" in_ApplicationID="[Config(&quot;RPAP0164_GraphApplicationIdAssetName&quot;).ToString]" in_AutomationID="[Config(&quot;RPAP0164_EmailSetting_AutomationID&quot;).ToString]" in_EmailBody="[in_EmailBody]" in_EmailFormatHTML="True" in_EmailFrom="[Config(&quot;RPAP0164_GraphEmailAccountAssetName&quot;).ToString]" in_EmailSubject="[in_EmailSubject]" in_EmailTo="[vDistroList]" in_MSGraphConnectionDelay="[Convert.ToInt32(Config(&quot;RPAP0164_MSGraphConnectionDelay&quot;))]" in_TenantID="[Config(&quot;RPAP0164_GraphTenantIdAssetName&quot;).ToString]" out_Status="[out_Status]" out_StatusMessage="[out_StatusMessage]">
                                           <v:SendEmail.in_EmailBCC>
                                             <InArgument x:TypeArguments="x:String">
                                               <Literal x:TypeArguments="x:String" Value="" />

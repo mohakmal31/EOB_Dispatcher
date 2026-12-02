@@ -189,6 +189,8 @@
       <Variable x:TypeArguments="scg:List(x:String)" Name="existingReferences" />
       <Variable x:TypeArguments="x:Boolean" Name="vTempFileExists" />
       <Variable x:TypeArguments="sd:DataTable" Name="vInterimLogsDT" />
+      <Variable x:TypeArguments="x:String" Name="useFilteredTCNsValue" />
+      <Variable x:TypeArguments="x:Boolean" Name="useFilteredTCNs" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -204,6 +206,27 @@
         </scg:Dictionary>
       </sap:WorkflowViewStateService.ViewState>
     </ui:LogMessage>
+    <Assign DisplayName="Read TCN Source Flag" sap:VirtualizedContainerService.HintSize="715.3333333333334,117.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_TCNSourceFlag">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[useFilteredTCNsValue]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[in_Config("RPAP0164_UseFilteredTCNs").ToString.Trim]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <If Condition="[Not (useFilteredTCNsValue.Equals(&quot;True&quot;, StringComparison.OrdinalIgnoreCase) OrElse useFilteredTCNsValue.Equals(&quot;False&quot;, StringComparison.OrdinalIgnoreCase) OrElse useFilteredTCNsValue.Equals(&quot;1&quot;, StringComparison.OrdinalIgnoreCase) OrElse useFilteredTCNsValue.Equals(&quot;0&quot;, StringComparison.OrdinalIgnoreCase))]" DisplayName="Validate TCN Source Flag" sap:VirtualizedContainerService.HintSize="715.3333333333334,272" sap2010:WorkflowViewState.IdRef="If_TCNSourceFlagInvalid">
+      <If.Then>
+        <Throw Exception="[New SystemException(&quot;RPAP0164_UseFilteredTCNs must be set to True, False, 1, or 0.&quot;)]" sap:VirtualizedContainerService.HintSize="334,48" sap2010:WorkflowViewState.IdRef="Throw_TCNSourceFlagInvalid" />
+      </If.Then>
+    </If>
+    <Assign DisplayName="Set TCN Source Mode" sap:VirtualizedContainerService.HintSize="715.3333333333334,117.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_TCNSourceMode">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[useFilteredTCNs]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">[useFilteredTCNsValue.Equals(&quot;True&quot;, StringComparison.OrdinalIgnoreCase) OrElse useFilteredTCNsValue.Equals(&quot;1&quot;, StringComparison.OrdinalIgnoreCase)]</InArgument>
+      </Assign.Value>
+    </Assign>
     <TryCatch DisplayName="Try Catch - Check Queue" sap:VirtualizedContainerService.HintSize="715.3333333333334,675.3333333333334" sap2010:WorkflowViewState.IdRef="TryCatch_3">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -275,7 +298,9 @@
         </Catch>
       </TryCatch.Catches>
     </TryCatch>
-    <If sap2010:Annotation.AnnotationText="Based on in_FirstRunFlag argument, if its not a first run the bot will look up the active EOB Intake file, filter it by if it was already uploaded to the queue and continue iterating line by line.&#xA;&#xA;Objective is filter eCamsDT to remove TCNs that have already been added to the Queue." Condition="[in_FirstRunFlag = False]" DisplayName="If - There is already a current EOB Intake Form" sap:VirtualizedContainerService.HintSize="715.3333333333334,2518" sap2010:WorkflowViewState.IdRef="If_3">
+    <If Condition="[Not useFilteredTCNs]" DisplayName="Use eCams Report as TCN Source" sap:VirtualizedContainerService.HintSize="715.3333333333334,48" sap2010:WorkflowViewState.IdRef="If_UseECamsTCNs">
+      <If.Then>
+        <If sap2010:Annotation.AnnotationText="Based on in_FirstRunFlag argument, if its not a first run the bot will look up the active EOB Intake file, filter it by if it was already uploaded to the queue and continue iterating line by line.&#xA;&#xA;Objective is filter eCamsDT to remove TCNs that have already been added to the Queue." Condition="[in_FirstRunFlag = False]" DisplayName="If - There is already a current EOB Intake Form" sap:VirtualizedContainerService.HintSize="715.3333333333334,2518" sap2010:WorkflowViewState.IdRef="If_3">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
@@ -607,8 +632,10 @@
           </ui:IfElseIfV2>
         </Sequence>
       </If.Else>
+        </If>
+      </If.Then>
     </If>
-    <If Condition="[in_Config(&quot;RPAP0164_UseFilteredTCNs&quot;).ToString.Equals(&quot;True&quot;, StringComparison.OrdinalIgnoreCase)]" DisplayName="If Use Filtered TCNs Flag = True" sap:VirtualizedContainerService.HintSize="715.3333333333334,1728.6666666666667" sap2010:WorkflowViewState.IdRef="If_4">
+    <If Condition="[useFilteredTCNs]" DisplayName="If Use Filtered TCNs Flag = True" sap:VirtualizedContainerService.HintSize="715.3333333333334,1728.6666666666667" sap2010:WorkflowViewState.IdRef="If_4">
       <sap:WorkflowViewStateService.ViewState>
         <scg:Dictionary x:TypeArguments="x:String, x:Object">
           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -631,9 +658,14 @@
               <OutArgument x:TypeArguments="s:String[]">[tcnListArray]</OutArgument>
             </Assign.To>
             <Assign.Value>
-              <InArgument x:TypeArguments="s:String[]">[in_Config("RPAP0164_TCNFilteredList").ToString.Split("|"c)]</InArgument>
+              <InArgument x:TypeArguments="s:String[]">[in_Config("RPAP0164_TCNFilteredList").ToString.Split("|"c).Select(Function(tcn) tcn.Trim()).Where(Function(tcn) Not String.IsNullOrWhiteSpace(tcn)).Distinct().ToArray()]</InArgument>
             </Assign.Value>
           </Assign>
+          <If Condition="[tcnListArray.Length = 0]" DisplayName="Validate Configured TCN List" sap:VirtualizedContainerService.HintSize="450,272" sap2010:WorkflowViewState.IdRef="If_ConfiguredTCNsEmpty">
+            <If.Then>
+              <Throw Exception="[New BusinessRuleException(&quot;BE_TCN_FILTERED_LIST_EMPTY&quot;)]" sap:VirtualizedContainerService.HintSize="334,48" sap2010:WorkflowViewState.IdRef="Throw_ConfiguredTCNsEmpty" />
+            </If.Then>
+          </If>
           <Assign sap:VirtualizedContainerService.HintSize="450,117.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_27">
             <Assign.To>
               <OutArgument x:TypeArguments="sd:DataTable">[eCamsDT]</OutArgument>
@@ -1345,11 +1377,14 @@
                 <x:Boolean x:Key="IsPinned">False</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:GetRobotAsset TimeoutMS="{x:Null}" AssetName="COMMON_GRAPH_TenantID" CacheStrategy="None" DisplayName="Get Asset" FolderPath="VA/AIPO/RPAP0164" sap:VirtualizedContainerService.HintSize="478.6666666666667,176.66666666666666" sap2010:WorkflowViewState.IdRef="GetRobotAsset_1">
-              <ui:GetRobotAsset.Value>
+            <Assign sap:VirtualizedContainerService.HintSize="478.6666666666667,108" sap2010:WorkflowViewState.IdRef="Assign_TenantFromSettings">
+              <Assign.To>
                 <OutArgument x:TypeArguments="x:String">[vTenantName]</OutArgument>
-              </ui:GetRobotAsset.Value>
-            </ui:GetRobotAsset>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[in_Config(&quot;COMMON_GRAPH_TenantID&quot;).ToString]</InArgument>
+              </Assign.Value>
+            </Assign>
             <ui:MultipleAssign DisplayName="Multiple Assign" sap:VirtualizedContainerService.HintSize="478.6666666666667,333.3333333333333" sap2010:WorkflowViewState.IdRef="MultipleAssign_1">
               <ui:MultipleAssign.AssignOperations>
                 <scg:List x:TypeArguments="ui:AssignOperation" Capacity="16">
@@ -1420,7 +1455,7 @@
                 <InArgument x:TypeArguments="x:String">[in_Config("RPAP0164_SuccessEmailBody").ToString.Replace("{{ProcessName}}", vProcessName).Replace("{{TenantName}}", vTenantName).Replace("{{FaultDateTime}}", Now.ToString("MM/dd/yyyy hh:mm tt")).Replace("{{FolderName}}", vFolderName).Replace("{{RobotName}}", vRobotName).Replace("{{ExceptionMessage}}", vSuccessMessage.ToString).Replace("{{ExceptionType}}", vExceptionType).Replace("{{ExceptionSource}}", vExceptionSource).Replace("{{ExceptionModule}}", vExceptionModule)]</InArgument>
               </Assign.Value>
             </Assign>
-            <v:SendEmail sap:VirtualizedContainerService.HintSize="478.6666666666667,799.3333333333334" sap2010:WorkflowViewState.IdRef="SendEmail_1" in_AppSecret="COMMON_GRAPH_Secret" in_ApplicationID="COMMON_GRAPH_ApplicationID" in_AutomationID="RPAP0164" in_EmailBody="[in_EmailBody]" in_EmailFormatHTML="True" in_EmailFrom="COMMON_GRAPH_EmailAccount" in_EmailSubject="[in_EmailSubject]" in_EmailTo="[vDistroList]" in_MSGraphConnectionDelay="30000" in_TenantID="COMMON_GRAPH_TenantID" out_Status="[out_Status]" out_StatusMessage="[out_StatusMessage]">
+            <v:SendEmail sap:VirtualizedContainerService.HintSize="478.6666666666667,799.3333333333334" sap2010:WorkflowViewState.IdRef="SendEmail_1" in_AppSecret="[in_Config(&quot;RPAP0164_GraphSecretAssetName&quot;).ToString]" in_ApplicationID="[in_Config(&quot;RPAP0164_GraphApplicationIdAssetName&quot;).ToString]" in_AutomationID="[in_Config(&quot;RPAP0164_EmailSetting_AutomationID&quot;).ToString]" in_EmailBody="[in_EmailBody]" in_EmailFormatHTML="True" in_EmailFrom="[in_Config(&quot;RPAP0164_GraphEmailAccountAssetName&quot;).ToString]" in_EmailSubject="[in_EmailSubject]" in_EmailTo="[vDistroList]" in_MSGraphConnectionDelay="[Convert.ToInt32(in_Config(&quot;RPAP0164_MSGraphConnectionDelay&quot;))]" in_TenantID="[in_Config(&quot;RPAP0164_GraphTenantIdAssetName&quot;).ToString]" out_Status="[out_Status]" out_StatusMessage="[out_StatusMessage]">
               <v:SendEmail.in_EmailBCC>
                 <InArgument x:TypeArguments="x:String">
                   <Literal x:TypeArguments="x:String" Value="" />

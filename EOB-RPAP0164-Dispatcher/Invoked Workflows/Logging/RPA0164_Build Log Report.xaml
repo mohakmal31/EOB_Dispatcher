@@ -132,6 +132,7 @@
       <Variable x:TypeArguments="x:Boolean" Name="LogFileExists" />
       <Variable x:TypeArguments="x:String" Name="DaytempFileName" />
       <Variable x:TypeArguments="x:Boolean" Name="vFileExists" />
+      <Variable x:TypeArguments="x:String" Name="DispatcherReportDirectoryPath" />
     </Sequence.Variables>
     <sap:WorkflowViewStateService.ViewState>
       <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -140,7 +141,16 @@
       </scg:Dictionary>
     </sap:WorkflowViewStateService.ViewState>
     <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="708.6666666666666,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_20" Message="[&quot;Checking the latest EOB Daily Intake report&quot;]" />
-    <ui:ForEachFileX sap2010:Annotation.AnnotationText="Check for files in the Shared Drive - RPAP0164\Daily Reports - and checks if there is already an active file present.&#xA;" DisplayName="For Each File in Folder" Filter="*.xlsx" Folder="[in_Config(&quot;RPAP0164_DailyReportDirectory&quot;).ToString]" sap:VirtualizedContainerService.HintSize="708.6666666666666,758" sap2010:WorkflowViewState.IdRef="ForEachFileX_1" IncludeSubDirectories="False" OrderBy="LastUpdatedDateNewFirst" SkipFolderWithoutPermission="False">
+    <Assign sap:VirtualizedContainerService.HintSize="708.6666666666666,108" sap2010:WorkflowViewState.IdRef="Assign_DispatcherReportDirectory">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:String">[DispatcherReportDirectoryPath]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(in_Config(&quot;RPAP0164_DailyReportsFolder&quot;).ToString, &quot;Dispatcher&quot;)]</InArgument>
+      </Assign.Value>
+    </Assign>
+    <ui:CreateDirectory ContinueOnError="{x:Null}" Output="{x:Null}" DisplayName="Create Dispatcher Reports Folder" sap:VirtualizedContainerService.HintSize="708.6666666666666,123.33333333333333" sap2010:WorkflowViewState.IdRef="CreateDirectory_DispatcherReports" Path="[DispatcherReportDirectoryPath]" />
+    <ui:ForEachFileX sap2010:Annotation.AnnotationText="Check the Dispatcher subfolder for today's active daily report." DisplayName="For Each File in Dispatcher Reports Folder" Filter="*.xlsx" Folder="[DispatcherReportDirectoryPath]" sap:VirtualizedContainerService.HintSize="708.6666666666666,758" sap2010:WorkflowViewState.IdRef="ForEachFileX_1" IncludeSubDirectories="False" OrderBy="LastUpdatedDateNewFirst" SkipFolderWithoutPermission="False">
       <ui:ForEachFileX.Body>
         <ActivityAction x:TypeArguments="si:FileInfo, x:Int32">
           <ActivityAction.Argument1>
@@ -155,16 +165,36 @@
                 <x:Boolean x:Key="IsExpanded">True</x:Boolean>
               </scg:Dictionary>
             </sap:WorkflowViewStateService.ViewState>
-            <ui:FileExistsX DisplayName="File Exists" Exists="[vFileExists]" sap:VirtualizedContainerService.HintSize="434,168.66666666666666" sap2010:WorkflowViewState.IdRef="FileExistsX_2" Path="[CurrentFile.ToString]" />
-            <Assign sap:VirtualizedContainerService.HintSize="434,117.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_7">
-              <Assign.To>
-                <OutArgument x:TypeArguments="x:String">[DaytempFileName]</OutArgument>
-              </Assign.To>
-              <Assign.Value>
-                <InArgument x:TypeArguments="x:String">[CurrentFile.FullName]</InArgument>
-              </Assign.Value>
-            </Assign>
-            <ui:Break sap:VirtualizedContainerService.HintSize="434,48" sap2010:WorkflowViewState.IdRef="Break_1" />
+            <If Condition="[CurrentFile.Name.Contains(DateTime.Today.ToString(&quot;MM.dd.yyyy&quot;))]" DisplayName="Is Report From Today" sap:VirtualizedContainerService.HintSize="434,300" sap2010:WorkflowViewState.IdRef="If_TodaysDispatcherReport">
+              <If.Then>
+                <Sequence DisplayName="Select Today's Report" sap:VirtualizedContainerService.HintSize="400,250" sap2010:WorkflowViewState.IdRef="Sequence_SelectTodaysReport">
+                  <ui:FileExistsX DisplayName="File Exists" Exists="[vFileExists]" sap:VirtualizedContainerService.HintSize="366,120" sap2010:WorkflowViewState.IdRef="FileExistsX_2" Path="[CurrentFile.FullName]" />
+                  <If Condition="[vFileExists]" DisplayName="Confirm Report Exists" sap:VirtualizedContainerService.HintSize="366,210" sap2010:WorkflowViewState.IdRef="If_ConfirmReportExists">
+                    <If.Then>
+                      <Sequence DisplayName="Use Existing Report" sap:VirtualizedContainerService.HintSize="332,160" sap2010:WorkflowViewState.IdRef="Sequence_UseExistingReport">
+                        <Assign sap:VirtualizedContainerService.HintSize="298,108" sap2010:WorkflowViewState.IdRef="Assign_7">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[DaytempFileName]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[CurrentFile.FullName]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign sap:VirtualizedContainerService.HintSize="298,108" sap2010:WorkflowViewState.IdRef="Assign_ReportExists">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:Boolean">[vFileExists]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <ui:Break sap:VirtualizedContainerService.HintSize="298,48" sap2010:WorkflowViewState.IdRef="Break_1" />
+                      </Sequence>
+                    </If.Then>
+                  </If>
+                </Sequence>
+              </If.Then>
+            </If>
           </Sequence>
         </ActivityAction>
       </ui:ForEachFileX.Body>
@@ -233,7 +263,7 @@
               <OutArgument x:TypeArguments="x:String">[logFileName]</OutArgument>
             </Assign.To>
             <Assign.Value>
-              <InArgument x:TypeArguments="x:String">[in_Config("RPAP0164_DailyReportsFolder").ToString + "\" + in_Config("RPAP0164_DailyReportNameDispatcher").ToString+" "+ DateTime.Now.ToString("MM.dd.yyyy HH.mm") + ".xlsx"]</InArgument>
+              <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(DispatcherReportDirectoryPath, in_Config("RPAP0164_DailyReportNameDispatcher").ToString+" "+ DateTime.Now.ToString("MM.dd.yyyy HH.mm") + ".xlsx")]</InArgument>
             </Assign.Value>
           </Assign>
           <ui:FileExistsX DisplayName="File Exists" Exists="[logFileExists]" sap:VirtualizedContainerService.HintSize="640.6666666666666,168.66666666666666" sap2010:WorkflowViewState.IdRef="FileExistsX_1" Path="[logFileName]" />
