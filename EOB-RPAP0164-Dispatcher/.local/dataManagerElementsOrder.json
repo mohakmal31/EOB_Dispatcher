@@ -1,0 +1,64 @@
+{
+  "Workflows": [
+    {
+      "Path": null,
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": null,
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Main.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "TransactionItem&StateMachine_1",
+        "SystemException&StateMachine_1",
+        "BusinessException&StateMachine_1",
+        "TransactionNumber&StateMachine_1",
+        "Config&StateMachine_1",
+        "RetryNumber&StateMachine_1",
+        "TransactionField2&StateMachine_1",
+        "TransactionField1&StateMachine_1",
+        "TransactionID&StateMachine_1",
+        "ConsecutiveSystemExceptions&StateMachine_1",
+        "TempFilesFolders&StateMachine_1",
+        "LogFilePath&StateMachine_1",
+        "FirstRunFlag&StateMachine_1",
+        "totalItemsProcessed&StateMachine_1",
+        "successfulItemsProcessed&StateMachine_1",
+        "failedItemsProcessed&StateMachine_1",
+        "processStartTime&StateMachine_1",
+        "tmpConfigFileLocation&State_2",
+        "configFileLocation&Sequence_17",
+        "fileExists&Sequence_56",
+        "jobData&Sequence_56",
+        "tmpFolderLocation&Sequence_56",
+        "out_Status&State_1",
+        "out_StatusMessage&State_1",
+        "vDistroList&State_1",
+        "in_EmailSubject&State_1",
+        "in_EmailBody&State_1",
+        "vProcessName&State_1",
+        "vTenantName&State_1",
+        "vFaultDateTime&State_1",
+        "vFolderName&State_1",
+        "vRobotName&State_1",
+        "vExceptionType&State_1",
+        "vExceptionSource&State_1",
+        "vExceptionModule&State_1",
+        "jobData&Sequence_33",
+        "vImpact&Sequence_41",
+        "vSuccessMessage&Sequence_42",
+        "vSuccessMessage&Sequence_51"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_OrchestratorQueueName",
+        "in_OrchestratorQueueFolder",
+        "in_ConfigFileLocation"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    }
+  ]
+}
