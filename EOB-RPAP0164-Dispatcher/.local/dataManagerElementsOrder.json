@@ -59,6 +59,166 @@
       ],
       "ConstantsSectionElementsOrder": [],
       "AddedNamespaces": null
+    },
+    {
+      "Path": "Framework/InitAllApplications.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "ErrorSS&Sequence_12",
+        "ErrorSS&Sequence_13"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_Config"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Framework/GetAssetFromSettings.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "settingsTable&Sequence_1",
+        "matchingRows&Sequence_1",
+        "assetName&Sequence_1",
+        "assetFolder&Sequence_1"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_ConfigFile",
+        "in_AssetSettingName",
+        "out_AssetValue"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Framework/InitAllSettings.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "dt_SettingsAndConstants&Sequence_5",
+        "dt_Assets&Sequence_6",
+        "AssetValue&Sequence_11"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_ConfigFile",
+        "in_ConfigSheets",
+        "out_Config"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Framework/KillAllProcesses.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": [],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Invoked Workflows/Logging/RPA0164_Build Log Report.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "CurrentUserProfileFolder&Sequence_1",
+        "eCamsAutomationFolderPath&Sequence_1",
+        "DispatcherFolderPath&Sequence_1",
+        "DispatcherLoggingFolderPath&Sequence_1",
+        "LogFileName&Sequence_1",
+        "LogFileExists&Sequence_1",
+        "DaytempFileName&Sequence_1",
+        "vFileExists&Sequence_1",
+        "DispatcherReportDirectoryPath&Sequence_1",
+        "HeadersDT&Sequence_18",
+        "headersDT&Sequence_15",
+        "dispatcherSheet&Sequence_16"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_Config",
+        "out_LogFilePath",
+        "out_FirstRunFlag"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Framework/Process.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "tempFileName&Sequence_1",
+        "eCamsDT&Sequence_1",
+        "vSearchedTCN&Sequence_1",
+        "logsDT&Sequence_1",
+        "currentDUStatus&Sequence_1",
+        "initialActionCenterId&Sequence_1",
+        "vCheckQueue&Sequence_1",
+        "existingReferences&Sequence_1",
+        "vTempFileExists&Sequence_1",
+        "vInterimLogsDT&Sequence_1",
+        "useFilteredTCNsValue&Sequence_1",
+        "useFilteredTCNs&Sequence_1",
+        "DaytempFileName&Sequence_23",
+        "DtActiveDailyIntake&Sequence_23",
+        "tcnListArray&Sequence_44",
+        "extractedRepoKeyECams&Sequence_2",
+        "currentTCN&Sequence_2",
+        "orchUploadStatus&TryCatch_1",
+        "extractedReportType&Sequence_7",
+        "eobExists&Sequence_7",
+        "vProcessName&Sequence_38",
+        "vFolderName&Sequence_38",
+        "vRobotName&Sequence_38",
+        "vExceptionType&Sequence_38",
+        "vExceptionSource&Sequence_38",
+        "vExceptionModule&Sequence_38",
+        "in_EmailSubject&Sequence_38",
+        "vSuccessMessage&Sequence_38",
+        "in_EmailBody&Sequence_38",
+        "vTenantName&Sequence_38",
+        "vDistroList&Sequence_38",
+        "out_Status&Sequence_38",
+        "out_StatusMessage&Sequence_38"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_TransactionItem",
+        "in_Config",
+        "in_TempFilesFolder",
+        "in_LogFilePath",
+        "in_FirstRunFlag",
+        "io_TotalItemsProcessed",
+        "io_FailedItemsProcessed",
+        "io_SuccessfulItemsProcessed"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Framework/SetTransactionStatus.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [
+        "QueueRetry&Sequence_17",
+        "ScreenshotPath&Sequence_17"
+      ],
+      "ArgumentsSectionElementsOrder": [
+        "in_BusinessException",
+        "in_TransactionField1",
+        "in_TransactionField2",
+        "in_TransactionID",
+        "in_SystemException",
+        "in_Config",
+        "in_TransactionItem",
+        "io_RetryNumber",
+        "io_TransactionNumber",
+        "io_ConsecutiveSystemExceptions"
+      ],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
+    },
+    {
+      "Path": "Framework/CloseAllApplications.xaml",
+      "SortBy": 0,
+      "VariablesSectionElementsOrder": [],
+      "ArgumentsSectionElementsOrder": [],
+      "ConstantsSectionElementsOrder": [],
+      "AddedNamespaces": null
     }
   ]
 }
