@@ -124,7 +124,7 @@
         <ui:RetryScope RetriedExceptionsLogLevel="{x:Null}" DisplayName="Retry Scope" sap:VirtualizedContainerService.HintSize="518,1332" sap2010:WorkflowViewState.IdRef="RetryScope_1" LogRetriedExceptions="True" NumberOfRetries="[Convert.ToInt32(in_Config(&quot;RPAP0164_eCamsLoginRetryCount&quot;).ToString)]" RetryInterval="00:00:03">
           <ui:RetryScope.ActivityBody>
             <ActivityAction>
-              <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="484,351.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_10">
+              <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="484,351.3333333333333" sap2010:Annotation.AnnotationText="RetryScope action body. Waits 4 seconds for login delay, then invokes eCams_Login with the HCE URL and a login loop counter of 5." sap2010:WorkflowViewState.IdRef="Sequence_10">
                 <sap:WorkflowViewStateService.ViewState>
                   <scg:Dictionary x:TypeArguments="x:String, x:Object">
                     <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -140,7 +140,7 @@
             <ActivityFunc x:TypeArguments="x:Boolean">
               <uix:NCheckState DisplayName="Check eCams Home Page" HealingAgentBehavior="Disabled" sap:VirtualizedContainerService.HintSize="484,871.3333333333334" sap2010:WorkflowViewState.IdRef="NCheckState_1" Version="V5">
                 <uix:NCheckState.IfExists>
-                  <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="450,227.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                  <Sequence DisplayName="Target appears" sap:VirtualizedContainerService.HintSize="450,227.33333333333334" sap2010:Annotation.AnnotationText="Target appears: eCams home page My Inbox element is visible; login succeeded. Logs Successfully Logged Into eCAMS and exits the retry scope." sap2010:WorkflowViewState.IdRef="Sequence_11">
                     <sap:WorkflowViewStateService.ViewState>
                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -150,7 +150,7 @@
                   </Sequence>
                 </uix:NCheckState.IfExists>
                 <uix:NCheckState.IfNotExists>
-                  <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="450,351.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                  <Sequence DisplayName="Target does not appear" sap:VirtualizedContainerService.HintSize="450,351.3333333333333" sap2010:Annotation.AnnotationText="Target does not appear: eCams home page element was not found; login failed. Logs Unable To Log Into eCAMS and throws SystemException SE_UNABLE_TO_LOGIN_ECAMS to trigger a retry." sap2010:WorkflowViewState.IdRef="Sequence_12">
                     <Sequence.Variables>
                       <Variable x:TypeArguments="x:String" Name="ErrorSS" />
                     </Sequence.Variables>
@@ -189,7 +189,7 @@
             <ActivityAction.Argument>
               <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
             </ActivityAction.Argument>
-            <Sequence sap:VirtualizedContainerService.HintSize="416,638.6666666666666" sap2010:WorkflowViewState.IdRef="Sequence_13">
+            <Sequence sap:VirtualizedContainerService.HintSize="416,638.6666666666666" sap2010:Annotation.AnnotationText="Exception catch body. Logs the exception message, invokes TakeScreenshot, logs the screenshot path, then rethrows the exception." sap2010:WorkflowViewState.IdRef="Sequence_13">
               <Sequence.Variables>
                 <Variable x:TypeArguments="x:String" Name="ErrorSS" />
               </Sequence.Variables>

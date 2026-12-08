@@ -171,7 +171,7 @@
             </scg:Dictionary>
           </sap:WorkflowViewStateService.ViewState>
           <TryCatch.Try>
-            <Sequence DisplayName="Process the current TransactionItem" sap:VirtualizedContainerService.HintSize="472.6666666666667,762" sap2010:WorkflowViewState.IdRef="Sequence_28">
+            <Sequence DisplayName="Process the current TransactionItem" sap:VirtualizedContainerService.HintSize="472.6666666666667,762" sap2010:WorkflowViewState.IdRef="Sequence_28" sap2010:Annotation.AnnotationText="Resets BusinessException, invokes the Process workflow for the current&#xA;transaction item, then calls SetTransactionStatus to mark the item&#xA;as successful in Orchestrator.">
               <sap:WorkflowViewStateService.ViewState>
                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -245,7 +245,7 @@
                 <ActivityAction.Argument>
                   <DelegateInArgument x:TypeArguments="ui:BusinessRuleException" Name="Exception" />
                 </ActivityAction.Argument>
-                <Sequence DisplayName="Handle Business Exception" sap:VirtualizedContainerService.HintSize="472.6666666666667,580.6666666666666" sap2010:WorkflowViewState.IdRef="Sequence_29">
+                <Sequence DisplayName="Handle Business Exception" sap:VirtualizedContainerService.HintSize="472.6666666666667,580.6666666666666" sap2010:WorkflowViewState.IdRef="Sequence_29" sap2010:Annotation.AnnotationText="Catches a BusinessRuleException thrown during processing. Assigns it to&#xA;the BusinessException variable and calls SetTransactionStatus to mark&#xA;the queue item as a Business Exception in Orchestrator (no retry).">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -314,7 +314,7 @@
                 <ActivityAction.Argument>
                   <DelegateInArgument x:TypeArguments="s:Exception" Name="Exception" />
                 </ActivityAction.Argument>
-                <Sequence DisplayName="Handle System Exception" sap:VirtualizedContainerService.HintSize="472.6666666666667,580.6666666666666" sap2010:WorkflowViewState.IdRef="Sequence_30">
+                <Sequence DisplayName="Handle System Exception" sap:VirtualizedContainerService.HintSize="472.6666666666667,580.6666666666666" sap2010:WorkflowViewState.IdRef="Sequence_30" sap2010:Annotation.AnnotationText="Catches a system exception thrown during processing. Assigns it to&#xA;the SystemException variable and calls SetTransactionStatus to log&#xA;the failure and trigger the configured retry mechanism.">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -402,7 +402,7 @@
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
                   <TryCatch.Try>
-                    <Sequence DisplayName="Load configurations and open applications" sap:VirtualizedContainerService.HintSize="672,3158" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                    <Sequence DisplayName="Load configurations and open applications" sap:VirtualizedContainerService.HintSize="672,3158" sap2010:WorkflowViewState.IdRef="Sequence_4" sap2010:Annotation.AnnotationText="Initialization sequence for each cycle: records process start time,&#xA;resets SystemException, reads config and opens applications on first run,&#xA;and re-initializes applications after a system exception.">
                       <sap:WorkflowViewStateService.ViewState>
                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -434,7 +434,7 @@
                           </scg:Dictionary>
                         </sap:WorkflowViewStateService.ViewState>
                         <If.Then>
-                          <Sequence DisplayName="First run" sap:VirtualizedContainerService.HintSize="604,1661.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_17">
+                          <Sequence DisplayName="First run" sap:VirtualizedContainerService.HintSize="604,1661.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_17" sap2010:Annotation.AnnotationText="First-run initialization only: resets transaction counters (total/successful/failed),&#xA;logs screen resolution, resolves the config file location from asset or argument,&#xA;then reads InitAllSettings and opens applications.">
                             <Sequence.Variables>
                               <Variable x:TypeArguments="x:String" Name="configFileLocation" />
                             </Sequence.Variables>
@@ -475,7 +475,7 @@
                               </ui:MultipleAssign.AssignOperations>
                             </ui:MultipleAssign>
                             <ui:LogMessage DisplayName="Log Message screen resolution" sap:VirtualizedContainerService.HintSize="570,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_36" Level="Trace" Message="[&quot;The primary screen resolution is: &quot;+Screen.PrimaryScreen.Bounds.Width.ToString+&quot; x &quot;+ Screen.PrimaryScreen.Bounds.Height.ToString]" />
-                            <Sequence DisplayName="Config File Setup" sap:VirtualizedContainerService.HintSize="570,57.333333333333336" sap2010:WorkflowViewState.IdRef="Sequence_53">
+                            <Sequence DisplayName="Config File Setup" sap:VirtualizedContainerService.HintSize="570,57.333333333333336" sap2010:WorkflowViewState.IdRef="Sequence_53" sap2010:Annotation.AnnotationText="Resolves the config file location: reads from Orchestrator asset&#xA;(RPAP0164_ConfigFileLocation) if no argument was passed,&#xA;otherwise uses the in_ConfigFileLocation argument directly.">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -490,7 +490,7 @@
                                   </scg:Dictionary>
                                 </sap:WorkflowViewStateService.ViewState>
                                 <If.Then>
-                                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,227.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_54">
+                                  <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,227.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_54" sap2010:Annotation.AnnotationText="No config file location argument supplied — reads the config file path from the Orchestrator asset RPAP0164_ConfigFileLocation in the VA/AIPO/RPAP0164 folder.">
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -504,7 +504,7 @@
                                   </Sequence>
                                 </If.Then>
                                 <If.Else>
-                                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,344.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_55">
+                                  <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,344.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_55" sap2010:Annotation.AnnotationText="Config file location argument was provided — logs and assigns in_ConfigFileLocation to the local configFileLocation variable.">
                                     <sap:WorkflowViewStateService.ViewState>
                                       <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -523,7 +523,7 @@
                                 </If.Else>
                               </If>
                               <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="536,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_46" Message="[&quot;Determined Config File: &quot; + configFileLocation]" />
-                              <Sequence DisplayName="Copy Config" sap:VirtualizedContainerService.HintSize="536,1340.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_56">
+                              <Sequence DisplayName="Copy Config" sap:VirtualizedContainerService.HintSize="536,1340.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_56" sap2010:Annotation.AnnotationText="Copies the config Excel file to a user+job-specific temp path so each robot run has an isolated copy — reads the temp folder from the config asset, builds a path with domain, process name, then copies if the source file exists.">
                                 <Sequence.Variables>
                                   <Variable x:TypeArguments="x:Boolean" Name="fileExists" />
                                   <Variable x:TypeArguments="ui:CurrentJobInfo" Name="jobData" />
@@ -560,7 +560,7 @@
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
                                   <If.Then>
-                                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,392.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_57">
+                                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,392.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_57" sap2010:Annotation.AnnotationText="Config file found — copies it to the temp location and updates configFileLocation to point to the temp copy for the rest of initialization.">
                                       <sap:WorkflowViewStateService.ViewState>
                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -578,7 +578,7 @@
                                     </Sequence>
                                   </If.Then>
                                   <If.Else>
-                                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,174.66666666666666" sap2010:WorkflowViewState.IdRef="Sequence_58">
+                                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="468,174.66666666666666" sap2010:WorkflowViewState.IdRef="Sequence_58" sap2010:Annotation.AnnotationText="Config file not found at the resolved path — throws a SystemException with message SE_Unable To Locate Config File to abort initialization.">
                                       <sap:WorkflowViewStateService.ViewState>
                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -661,7 +661,7 @@
                           </Sequence>
                         </If.Then>
                         <If.Else>
-                          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="604,25.333333333333332" sap2010:WorkflowViewState.IdRef="Sequence_32">
+                          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="604,25.333333333333332" sap2010:WorkflowViewState.IdRef="Sequence_32" sap2010:Annotation.AnnotationText="Config dictionary already initialized (not first run) — no settings re-read needed; continues to the application re-initialization check.">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                 <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -683,7 +683,7 @@
                           <Throw DisplayName="Throw Consecutive Exceptions exceeded" Exception="[new Exception(Config(&quot;ExceptionMessage_ConsecutiveErrors&quot;).ToString + &quot; Consecutive retry number: &quot; + (ConsecutiveSystemExceptions+1).ToString)]" sap:VirtualizedContainerService.HintSize="416,92" sap2010:WorkflowViewState.IdRef="Throw_1" />
                         </If.Then>
                         <If.Else>
-                          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,25.333333333333332" sap2010:WorkflowViewState.IdRef="Sequence_31">
+                          <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,25.333333333333332" sap2010:WorkflowViewState.IdRef="Sequence_31" sap2010:Annotation.AnnotationText="MaxConsecutiveSystemExceptions limit not reached — continues processing.">
                             <sap:WorkflowViewStateService.ViewState>
                               <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                 <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -693,7 +693,7 @@
                           </Sequence>
                         </If.Else>
                       </If>
-                      <Sequence DisplayName="Delete Temp Folder" sap:VirtualizedContainerService.HintSize="638,57.333333333333336" sap2010:WorkflowViewState.IdRef="Sequence_37">
+                      <Sequence DisplayName="Delete Temp Folder" sap:VirtualizedContainerService.HintSize="638,57.333333333333336" sap2010:WorkflowViewState.IdRef="Sequence_37" sap2010:Annotation.AnnotationText="Commented-out temp folder deletion step — previously deleted the temp folder at the start of each init cycle; currently disabled.">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -702,7 +702,7 @@
                         </sap:WorkflowViewStateService.ViewState>
                         <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="416,48" sap2010:WorkflowViewState.IdRef="CommentOut_2">
                           <ui:CommentOut.Body>
-                            <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,174.66666666666666" sap2010:WorkflowViewState.IdRef="Sequence_49">
+                            <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,174.66666666666666" sap2010:WorkflowViewState.IdRef="Sequence_49" sap2010:Annotation.AnnotationText="Commented-out activity — previously called Delete_Folder_Directory on RPAP0164_TempFolderPath; retained for reference.">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -720,7 +720,7 @@
                         </ui:CommentOut>
                       </Sequence>
                       <Delay DisplayName=" Delay 2 second" Duration="00:00:02" sap:VirtualizedContainerService.HintSize="638,124" sap2010:WorkflowViewState.IdRef="Delay_1" />
-                      <Sequence DisplayName="Build Temp Folder" sap:VirtualizedContainerService.HintSize="638,57.333333333333336" sap2010:WorkflowViewState.IdRef="Sequence_36">
+                      <Sequence DisplayName="Build Temp Folder" sap:VirtualizedContainerService.HintSize="638,57.333333333333336" sap2010:WorkflowViewState.IdRef="Sequence_36" sap2010:Annotation.AnnotationText="Assigns TempFilesFolders from the RPAP0164_TempFolderPath config key; also contains a commented-out Create Directory that previously created the folder dynamically.">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -737,7 +737,7 @@
                         </Assign>
                         <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="434,48" sap2010:WorkflowViewState.IdRef="CommentOut_3">
                           <ui:CommentOut.Body>
-                            <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,227.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_50">
+                            <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="416,227.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_50" sap2010:Annotation.AnnotationText="Commented-out activity — previously called Create_Directory on RPAP0164_TempFolderPath; retained for reference.">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -829,7 +829,7 @@
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
                           <TryCatch.Try>
-                            <Sequence sap:VirtualizedContainerService.HintSize="614.6666666666666,2228.6666666666665" sap2010:WorkflowViewState.IdRef="Sequence_47">
+                            <Sequence sap:VirtualizedContainerService.HintSize="614.6666666666666,2228.6666666666665" sap2010:WorkflowViewState.IdRef="Sequence_47" sap2010:Annotation.AnnotationText="End Process entry body — reads the tenant name from config, then runs the Send Email sequence to dispatch the appropriate notification email based on exception state.">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -843,7 +843,7 @@
                                   <InArgument x:TypeArguments="x:String">[Config(&quot;COMMON_GRAPH_TenantID&quot;).ToString]</InArgument>
                                 </Assign.Value>
                               </Assign>
-                              <Sequence DisplayName="Send Email" sap:VirtualizedContainerService.HintSize="580.6666666666666,1992" sap2010:WorkflowViewState.IdRef="Sequence_33">
+                              <Sequence DisplayName="Send Email" sap:VirtualizedContainerService.HintSize="580.6666666666666,1992" sap2010:WorkflowViewState.IdRef="Sequence_33" sap2010:Annotation.AnnotationText="End-of-process email dispatch — gets current job info, then sends a system exception email if SE is set, a business exception email if BE is set, or a success completion email if neither is set; then closes all applications.">
                                 <Sequence.Variables>
                                   <Variable x:TypeArguments="ui:CurrentJobInfo" Name="jobData" />
                                 </Sequence.Variables>
@@ -862,7 +862,7 @@
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
                                   <If.Then>
-                                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="512.6666666666666,1341.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_34">
+                                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="512.6666666666666,1341.3333333333333" sap2010:WorkflowViewState.IdRef="Sequence_34" sap2010:Annotation.AnnotationText="System exception occurred — builds the system exception email body from the config template, populates job info and exception details, then sends via the VA COE SendEmail activity.">
                                       <sap:WorkflowViewStateService.ViewState>
                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -972,7 +972,7 @@ Replace("{{Impact}}", Config("RPAP0164_SystemExceptionImpactMessageDispatcher").
                                     </Sequence>
                                   </If.Then>
                                   <If.Else>
-                                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="512.6666666666666,25.333333333333332" sap2010:WorkflowViewState.IdRef="Sequence_35">
+                                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="512.6666666666666,25.333333333333332" sap2010:WorkflowViewState.IdRef="Sequence_35" sap2010:Annotation.AnnotationText="No system exception — skips the system exception email.">
                                       <sap:WorkflowViewStateService.ViewState>
                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                           <x:Boolean x:Key="IsExpanded">False</x:Boolean>
@@ -990,7 +990,7 @@ Replace("{{Impact}}", Config("RPAP0164_SystemExceptionImpactMessageDispatcher").
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
                                   <If.Then>
-                                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="512.6666666666666,1372" sap2010:WorkflowViewState.IdRef="Sequence_41">
+                                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="512.6666666666666,1372" sap2010:WorkflowViewState.IdRef="Sequence_41" sap2010:Annotation.AnnotationText="Business exception occurred — builds the business exception email body from the config template, populates job info and exception details, then sends via the VA COE SendEmail activity.">
                                       <Sequence.Variables>
                                         <Variable x:TypeArguments="x:String" Name="vImpact" />
                                       </Sequence.Variables>
@@ -1117,7 +1117,7 @@ Replace("{{Impact}}", vImpact)]</InArgument>
                                     </Sequence>
                                   </If.Then>
                                   <If.Else>
-                                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="512.6666666666666,25.333333333333332" sap2010:WorkflowViewState.IdRef="Sequence_42">
+                                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="512.6666666666666,25.333333333333332" sap2010:WorkflowViewState.IdRef="Sequence_42" sap2010:Annotation.AnnotationText="No business exception — skips the business exception email.">
                                       <Sequence.Variables>
                                         <Variable x:TypeArguments="x:String" Name="vSuccessMessage" />
                                       </Sequence.Variables>
@@ -1138,13 +1138,13 @@ Replace("{{Impact}}", vImpact)]</InArgument>
                                     </scg:Dictionary>
                                   </sap:WorkflowViewStateService.ViewState>
                                   <If.Then>
-                                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="546.6666666666666,1362.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_59">
+                                    <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="546.6666666666666,1362.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_59" sap2010:Annotation.AnnotationText="No exception of any kind — sends the success completion email.">
                                       <sap:WorkflowViewStateService.ViewState>
                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                         </scg:Dictionary>
                                       </sap:WorkflowViewStateService.ViewState>
-                                      <Sequence DisplayName="Success Email" sap:VirtualizedContainerService.HintSize="512.6666666666666,1302.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_51">
+                                      <Sequence DisplayName="Success Email" sap:VirtualizedContainerService.HintSize="512.6666666666666,1302.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_51" sap2010:Annotation.AnnotationText="Builds and sends the dispatcher success email — populates the template with job info, completion time, total/successful/failed item counts, and run duration, then sends via VA COE SendEmail.">
                                         <Sequence.Variables>
                                           <Variable x:TypeArguments="x:String" Name="vSuccessMessage" />
                                         </Sequence.Variables>
@@ -1240,7 +1240,7 @@ Replace("{{RunDuration}}", (DateTime.Now-processStartTime).ToString)]</InArgumen
                                     </Sequence>
                                   </If.Then>
                                   <If.Else>
-                                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="546.6666666666666,90.66666666666667" sap2010:WorkflowViewState.IdRef="Sequence_60">
+                                    <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="546.6666666666666,90.66666666666667" sap2010:WorkflowViewState.IdRef="Sequence_60" sap2010:Annotation.AnnotationText="Both SE and BE are set (not expected in normal flow) — no email action taken.">
                                       <sap:WorkflowViewStateService.ViewState>
                                         <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                           <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1269,7 +1269,7 @@ Replace("{{RunDuration}}", (DateTime.Now-processStartTime).ToString)]</InArgumen
                                 <ActivityAction.Argument>
                                   <DelegateInArgument x:TypeArguments="s:Exception" Name="Exception" />
                                 </ActivityAction.Argument>
-                                <Sequence DisplayName="Failed to close applications, so kill processes" sap:VirtualizedContainerService.HintSize="647.3333333333334,404.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_26">
+                                <Sequence DisplayName="Failed to close applications, so kill processes" sap:VirtualizedContainerService.HintSize="647.3333333333334,404.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_26" sap2010:Annotation.AnnotationText="CloseAllApplications failed — logs a warning with the exception details then invokes KillAllProcesses to force-terminate application processes.">
                                   <sap:WorkflowViewStateService.ViewState>
                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -1291,7 +1291,7 @@ Replace("{{RunDuration}}", (DateTime.Now-processStartTime).ToString)]</InArgumen
                                 <TerminateWorkflow DisplayName="Terminate Main Workflow" Exception="[SystemException]" sap:VirtualizedContainerService.HintSize="416,91.33333333333333" sap2010:WorkflowViewState.IdRef="TerminateWorkflow_1" />
                               </If.Then>
                               <If.Else>
-                                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,90" sap2010:WorkflowViewState.IdRef="Sequence_38">
+                                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,90" sap2010:WorkflowViewState.IdRef="Sequence_38" sap2010:Annotation.AnnotationText="SystemException is null or ShouldMarkJobAsFaulted is false — no forced workflow termination needed.">
                                   <sap:WorkflowViewStateService.ViewState>
                                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
