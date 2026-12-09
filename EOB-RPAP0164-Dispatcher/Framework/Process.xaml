@@ -740,7 +740,7 @@
           <InArgument x:TypeArguments="sd:DataTable">[new DataTable]</InArgument>
         </Assign.Value>
       </Assign>
-      <ui:BuildDataTable DataTable="[logsDT]" DisplayName="Build Data Table" sap:VirtualizedContainerService.HintSize="434,82.66666666666667" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;DateTime&quot; msdata:Caption=&quot;&quot; minOccurs=&quot;0&quot;&gt;&#xA;                  &lt;xs:simpleType&gt;&#xA;                    &lt;xs:restriction base=&quot;xs:string&quot;&gt;&#xA;                      &lt;xs:maxLength value=&quot;100&quot; /&gt;&#xA;                    &lt;/xs:restriction&gt;&#xA;                  &lt;/xs:simpleType&gt;&#xA;                &lt;/xs:element&gt;&#xA;                &lt;xs:element name=&quot;TCN&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Repo_x0020_Key&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Successfully_x0020_Uploaded_x0020_To_x0020_Orchestrator_x0020_Queues&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;&lt;/NewDataSet&gt;" />
+      <ui:BuildDataTable DataTable="[logsDT]" DisplayName="Build Data Table" sap:VirtualizedContainerService.HintSize="434,82.66666666666667" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;DateTime&quot; msdata:Caption=&quot;&quot; minOccurs=&quot;0&quot;&gt;&#xA;                  &lt;xs:simpleType&gt;&#xA;                    &lt;xs:restriction base=&quot;xs:string&quot;&gt;&#xA;                      &lt;xs:maxLength value=&quot;100&quot; /&gt;&#xA;                    &lt;/xs:restriction&gt;&#xA;                  &lt;/xs:simpleType&gt;&#xA;                &lt;/xs:element&gt;&#xA;                &lt;xs:element name=&quot;TCN&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Repo_x0020_Key&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Successfully_x0020_Uploaded_x0020_To_x0020_Orchestrator_x0020_Queues&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Comments&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;&lt;/NewDataSet&gt;" />
     </Sequence>
     <e:Navigate_To_Resolve_Claims DisplayName="Navigate To Resolve Claims" sap:VirtualizedContainerService.HintSize="715.3333333333334,124" sap2010:WorkflowViewState.IdRef="Navigate_To_Resolve_Claims_4" in_eCamsHCEUrl="[in_Config(&quot;RPAP0164_HCE_Url&quot;).ToString]" />
     <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[eCamsDT]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="715.3333333333334,5960.666666666667" sap2010:WorkflowViewState.IdRef="ForEachRow_2">
@@ -753,6 +753,7 @@
             <Sequence.Variables>
               <Variable x:TypeArguments="x:String" Name="extractedRepoKeyECams" />
               <Variable x:TypeArguments="x:String" Name="currentTCN" />
+              <Variable x:TypeArguments="x:String" Name="eCamsProcessError" />
             </Sequence.Variables>
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -792,7 +793,15 @@
                       <InArgument x:TypeArguments="x:String">[CurrentRow("TCN").ToString]</InArgument>
                     </Assign.Value>
                   </Assign>
-                  <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="574.6666666666666,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_5" Message="[&quot;Starting Process For TCN: &quot; + currentTCN + &quot; - To Grab Repo Key&quot;]" />
+                  <Assign sap2010:Annotation.AnnotationText="Resets the eCams error capture variable at the start of each TCN iteration so stale errors from previous iterations do not carry over." DisplayName="Reset eCamsProcessError" sap:VirtualizedContainerService.HintSize="574.6666666666666,117.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_ResetECamsError">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[eCamsProcessError]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="574.6666666666666,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_5" Message="[&quot;Starting Process For TCN: &quot; + currentTCN + &quot; - To Grab Repo Key&quot;]" />
                   <ui:RetryScope LogRetriedExceptions="{x:Null}" RetriedExceptionsLogLevel="{x:Null}" sap2010:Annotation.AnnotationText="Retry Interval - Convert.ToInt32(in_Config(&quot;RPAP0164_eCamsFilterSearchRetryCount&quot;).ToString)" DisplayName="Retry Scope - eCams Process - Extract Repo Key" sap:VirtualizedContainerService.HintSize="574.6666666666666,1758.6666666666667" sap2010:WorkflowViewState.IdRef="RetryScope_3" NumberOfRetries="[Convert.ToInt32(in_Config(&quot;RPAP0164_eCamsFilterSearchRetryCount&quot;).ToString)]">
                     <ui:RetryScope.ActivityBody>
                       <ActivityAction>
@@ -877,7 +886,15 @@
                                         <x:Boolean x:Key="IsExpanded">True</x:Boolean>
                                       </scg:Dictionary>
                                     </sap:WorkflowViewStateService.ViewState>
-                                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="438.6666666666667,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_29" Level="Warn" Message="[&quot;Application Error ecountered during Filter Search &amp; Key Extraction&quot;]" />
+                                    <Assign sap2010:Annotation.AnnotationText="Captures the Filter Search / Key Extraction exception message so the outer catch can log the specific eCams failure reason in the dispatcher report Comments column." DisplayName="Capture eCams Error" sap:VirtualizedContainerService.HintSize="438.6666666666667,117.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_CaptureECamsError">
+                                <Assign.To>
+                                  <OutArgument x:TypeArguments="x:String">[eCamsProcessError]</OutArgument>
+                                </Assign.To>
+                                <Assign.Value>
+                                  <InArgument x:TypeArguments="x:String">[exception.Message]</InArgument>
+                                </Assign.Value>
+                              </Assign>
+                              <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="438.6666666666667,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_29" Level="Warn" Message="[&quot;Application Error ecountered during Filter Search &amp; Key Extraction&quot;]" />
                                     <TryCatch DisplayName="Try Catch - Navigate Back To Resolve Claims" sap:VirtualizedContainerService.HintSize="438.6666666666667,354" sap2010:WorkflowViewState.IdRef="TryCatch_5">
                                       <TryCatch.Try>
                                         <e:Navigate_To_Resolve_Claims DisplayName="Navigate To Resolve Claims" sap:VirtualizedContainerService.HintSize="400,92" sap2010:WorkflowViewState.IdRef="Navigate_To_Resolve_Claims_2" in_eCamsHCEUrl="[in_Config(&quot;RPAP0164_HCE_Url&quot;).ToString]" />
@@ -1122,7 +1139,7 @@
                             </scg:Dictionary>
                           </sap:WorkflowViewStateService.ViewState>
                         </ui:CommentOut>
-                        <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{DateTime.Now.ToString,currentTCN,extractedRepoKeyECams,orchUploadStatus}]" DataTable="[logsDT]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="434,223.33333333333334" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
+                        <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{DateTime.Now.ToString,currentTCN,extractedRepoKeyECams,&quot;True&quot;,&quot;&quot;}]" DataTable="[logsDT]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="434,223.33333333333334" sap2010:WorkflowViewState.IdRef="AddDataRow_1" />
                         <ui:RetryScope DisplayName="Retry Scope" sap:VirtualizedContainerService.HintSize="450,400" sap2010:WorkflowViewState.IdRef="RetryScope_4" LogRetriedExceptions="True" NumberOfRetries="[CInt(in_Config(&quot;RPAP0164_eCamsFilterSearchRetryCount&quot;).ToString)]" RetriedExceptionsLogLevel="Info" RetryInterval="00:00:05">
                           <ui:RetryScope.ActivityBody>
                             <ActivityAction>
@@ -1193,7 +1210,7 @@
                                 <InArgument x:TypeArguments="x:String">[in_Config("RPAP0164_FailedUploadToOrchestratorQueueMessage").ToString]</InArgument>
                               </Assign.Value>
                             </Assign>
-                            <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{DateTime.Now.ToString,currentTCN,extractedRepoKeyECams,orchUploadStatus + exception.Message}]" DataTable="[logsDT]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="434,223.33333333333334" sap2010:WorkflowViewState.IdRef="AddDataRow_5" />
+                            <ui:AddDataRow DataRow="{x:Null}" ArrayRow="[{DateTime.Now.ToString,currentTCN,extractedRepoKeyECams,&quot;False&quot;,exception.Message}]" DataTable="[logsDT]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="434,223.33333333333334" sap2010:WorkflowViewState.IdRef="AddDataRow_5" />
                             <ui:RetryScope LogRetriedExceptions="{x:Null}" RetriedExceptionsLogLevel="{x:Null}" DisplayName="Retry Scope" sap:VirtualizedContainerService.HintSize="434,57.333333333333336" sap2010:WorkflowViewState.IdRef="RetryScope_6" NumberOfRetries="3" RetryInterval="00:00:05">
                               <ui:RetryScope.ActivityBody>
                                 <ActivityAction>
@@ -1278,7 +1295,7 @@
                           <InArgument x:TypeArguments="x:String">[in_Config("RPAP0164_FailedUploadToOrchestratorQueueMessage").ToString]</InArgument>
                         </Assign.Value>
                       </Assign>
-                      <ui:AddDataRow DataRow="{x:Null}" sap2010:Annotation.AnnotationText="adds to logsDT in memory" ArrayRow="[{DateTime.Now.ToString,currentTCN,extractedRepoKeyECams,orchUploadStatus}]" DataTable="[logsDT]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="434,254" sap2010:WorkflowViewState.IdRef="AddDataRow_3">
+                      <ui:AddDataRow DataRow="{x:Null}" sap2010:Annotation.AnnotationText="adds to logsDT in memory" ArrayRow="[{DateTime.Now.ToString,currentTCN,extractedRepoKeyECams,&quot;False&quot;,If(Not String.IsNullOrEmpty(eCamsProcessError),eCamsProcessError,exception.Message)}]" DataTable="[logsDT]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="434,254" sap2010:WorkflowViewState.IdRef="AddDataRow_3">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
