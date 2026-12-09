@@ -1,4 +1,4 @@
-<Activity mc:Ignorable="sap sap2010" x:Class="Process" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:e="clr-namespace:eCams_Activities;assembly=eCams Activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sc="clr-namespace:System.ComponentModel;assembly=System.ComponentModel.TypeConverter" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd2="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:uasq="clr-namespace:UiPath.Activities.System.Queues;assembly=UiPath.System.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:v="clr-namespace:VA_COE_LIB_Notification;assembly=VA_COE_LIB_Notification" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+﻿<Activity mc:Ignorable="sap sap2010" x:Class="Process" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:e="clr-namespace:eCams_Activities;assembly=eCams Activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:sc="clr-namespace:System.ComponentModel;assembly=System.ComponentModel.TypeConverter" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:sd1="clr-namespace:System.Drawing;assembly=System.Drawing.Common" xmlns:sd2="clr-namespace:System.Drawing;assembly=System.Drawing.Primitives" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:this="clr-namespace:" xmlns:uasq="clr-namespace:UiPath.Activities.System.Queues;assembly=UiPath.System.Activities" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:uix="http://schemas.uipath.com/workflow/activities/uix" xmlns:v="clr-namespace:VA_COE_LIB_Notification;assembly=VA_COE_LIB_Notification" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
   <x:Members>
     <x:Property sap2010:Annotation.AnnotationText="Transaction item to be processed." Name="in_TransactionItem" Type="InArgument(ui:QueueItem)" />
     <x:Property sap2010:Annotation.AnnotationText="Dictionary structure to store configuration data of the process (settings, constants and assets)." Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
@@ -1071,13 +1071,24 @@
                             <InArgument x:TypeArguments="x:String">["'"+extractedRepoKeyECams+"'"]</InArgument>
                           </Assign.Value>
                         </Assign>
-                        <ui:AddQueueItem TimeoutMS="{x:Null}" DisplayName="Add Queue Item" FolderPath="[in_Config(&quot;RPAP0164_MainQueueFolderPath&quot;).ToString]" sap:VirtualizedContainerService.HintSize="434,176.66666666666666" sap2010:WorkflowViewState.IdRef="AddQueueItem_1" Priority="Normal" QueueType="[in_Config(&quot;RPAP0164_MainQueueFolderName&quot;).ToString]" Reference="[&quot;TCN: &quot; + currentTCN + &quot; - Repo Key: &quot; + extractedRepoKeyECams]">
-                          <ui:AddQueueItem.ItemInformation>
-                            <InArgument x:TypeArguments="x:String" x:Key="TCN">[currentTCN]</InArgument>
-                            <InArgument x:TypeArguments="x:String" x:Key="Repo Key">[extractedRepoKeyECams]</InArgument>
-                            <InArgument x:TypeArguments="x:String" x:Key="EOB Exists">[eobExists]</InArgument>
-                          </ui:AddQueueItem.ItemInformation>
-                        </ui:AddQueueItem>
+                        <ui:RetryScope sap2010:Annotation.AnnotationText="Retries AddQueueItem up to 3 times (5-second interval) to handle transient Orchestrator connectivity failures before falling to the catch block." DisplayName="Retry Scope - Add Queue Item" sap:VirtualizedContainerService.HintSize="450,350" sap2010:WorkflowViewState.IdRef="RetryScope_AddQueueItem" LogRetriedExceptions="True" NumberOfRetries="3" RetriedExceptionsLogLevel="Warn" RetryInterval="00:00:05">
+                          <ui:RetryScope.ActivityBody>
+                            <ActivityAction>
+                              <Sequence sap2010:Annotation.AnnotationText="Attempt to upload TCN and Repo Key to the Orchestrator queue." DisplayName="Action" sap:VirtualizedContainerService.HintSize="416,250" sap2010:WorkflowViewState.IdRef="Sequence_AddQueueItemRetry">
+                                <ui:AddQueueItem TimeoutMS="{x:Null}" DisplayName="Add Queue Item" FolderPath="[in_Config(&quot;RPAP0164_MainQueueFolderPath&quot;).ToString]" sap:VirtualizedContainerService.HintSize="434,176.66666666666666" sap2010:WorkflowViewState.IdRef="AddQueueItem_1" Priority="Normal" QueueType="[in_Config(&quot;RPAP0164_MainQueueFolderName&quot;).ToString]" Reference="[&quot;TCN: &quot; + currentTCN + &quot; - Repo Key: &quot; + extractedRepoKeyECams]">
+                                  <ui:AddQueueItem.ItemInformation>
+                                    <InArgument x:TypeArguments="x:String" x:Key="TCN">[currentTCN]</InArgument>
+                                    <InArgument x:TypeArguments="x:String" x:Key="Repo Key">[extractedRepoKeyECams]</InArgument>
+                                    <InArgument x:TypeArguments="x:String" x:Key="EOB Exists">[eobExists]</InArgument>
+                                  </ui:AddQueueItem.ItemInformation>
+                                </ui:AddQueueItem>
+                              </Sequence>
+                            </ActivityAction>
+                          </ui:RetryScope.ActivityBody>
+                          <ui:RetryScope.Condition>
+                            <ActivityFunc x:TypeArguments="x:Boolean" />
+                          </ui:RetryScope.Condition>
+                        </ui:RetryScope>
                         <Assign sap:VirtualizedContainerService.HintSize="434,117.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_12">
                           <Assign.To>
                             <OutArgument x:TypeArguments="x:String">[orchUploadStatus]</OutArgument>
@@ -1136,6 +1147,14 @@
                           </sap:WorkflowViewStateService.ViewState>
                         </ui:RetryScope>
                         <ui:KillProcess ContinueOnError="{x:Null}" Process="{x:Null}" AppliesTo="OnlyCurrentUser" DisplayName="Kill Process" sap:VirtualizedContainerService.HintSize="434,176.66666666666666" sap2010:WorkflowViewState.IdRef="KillProcess_1" ProcessName="excel" />
+                        <Assign sap2010:Annotation.AnnotationText="Resets logsDT to an empty DataTable with the same schema so the next TCN iteration appends only its own row, preventing duplicate entries in the Dispatcher Logs report." DisplayName="Reset logsDT" sap:VirtualizedContainerService.HintSize="434,117.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_ResetLogsDT_1">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="sd:DataTable">[logsDT]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="sd:DataTable">[logsDT.Clone()]</InArgument>
+                          </Assign.Value>
+                        </Assign>
                         <Assign sap:VirtualizedContainerService.HintSize="434,108" sap2010:WorkflowViewState.IdRef="Assign_28">
                           <Assign.To>
                             <OutArgument x:TypeArguments="x:Int32">[io_SuccessfulItemsProcessed]</OutArgument>
@@ -1199,6 +1218,14 @@
                               </sap:WorkflowViewStateService.ViewState>
                             </ui:RetryScope>
                             <ui:KillProcess ContinueOnError="{x:Null}" Process="{x:Null}" AppliesTo="OnlyCurrentUser" DisplayName="Kill Process" sap:VirtualizedContainerService.HintSize="434,176.66666666666666" sap2010:WorkflowViewState.IdRef="KillProcess_5" ProcessName="excel" />
+                            <Assign sap2010:Annotation.AnnotationText="Resets logsDT to an empty DataTable with the same schema so the next TCN iteration appends only its own row, preventing duplicate entries in the Dispatcher Logs report." DisplayName="Reset logsDT" sap:VirtualizedContainerService.HintSize="434,117.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_ResetLogsDT_2">
+                              <Assign.To>
+                                <OutArgument x:TypeArguments="sd:DataTable">[logsDT]</OutArgument>
+                              </Assign.To>
+                              <Assign.Value>
+                                <InArgument x:TypeArguments="sd:DataTable">[logsDT.Clone()]</InArgument>
+                              </Assign.Value>
+                            </Assign>
                             <Assign sap:VirtualizedContainerService.HintSize="434,108" sap2010:WorkflowViewState.IdRef="Assign_29">
                               <Assign.To>
                                 <OutArgument x:TypeArguments="x:Int32">[io_FailedItemsProcessed]</OutArgument>
@@ -1282,6 +1309,14 @@
                         </sap:WorkflowViewStateService.ViewState>
                       </ui:RetryScope>
                       <ui:KillProcess ContinueOnError="{x:Null}" Process="{x:Null}" AppliesTo="OnlyCurrentUser" DisplayName="Kill Process" sap:VirtualizedContainerService.HintSize="434,176.66666666666666" sap2010:WorkflowViewState.IdRef="KillProcess_4" ProcessName="excel" />
+                      <Assign sap2010:Annotation.AnnotationText="Resets logsDT to an empty DataTable with the same schema so the next TCN iteration appends only its own row, preventing duplicate entries in the Dispatcher Logs report." DisplayName="Reset logsDT" sap:VirtualizedContainerService.HintSize="434,117.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_ResetLogsDT_3">
+                        <Assign.To>
+                          <OutArgument x:TypeArguments="sd:DataTable">[logsDT]</OutArgument>
+                        </Assign.To>
+                        <Assign.Value>
+                          <InArgument x:TypeArguments="sd:DataTable">[logsDT.Clone()]</InArgument>
+                        </Assign.Value>
+                      </Assign>
                       <Assign sap:VirtualizedContainerService.HintSize="434,108" sap2010:WorkflowViewState.IdRef="Assign_30">
                         <Assign.To>
                           <OutArgument x:TypeArguments="x:Int32">[io_FailedItemsProcessed]</OutArgument>
