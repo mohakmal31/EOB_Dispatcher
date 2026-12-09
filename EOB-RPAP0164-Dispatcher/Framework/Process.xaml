@@ -801,7 +801,7 @@
                         <InArgument x:TypeArguments="x:String">[""]</InArgument>
                       </Assign.Value>
                     </Assign>
-                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="574.6666666666666,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_5" Message="[&quot;Starting Process For TCN: &quot; + currentTCN + &quot; - To Grab Repo Key&quot;]" />
+                    <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="574.6666666666666,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_5" Message="[&quot;[&quot; + (io_TotalItemsProcessed + 1).ToString + &quot;/&quot; + eCamsDT.Rows.Count.ToString + &quot;] Processing TCN: &quot; + currentTCN]" />
                   <ui:RetryScope LogRetriedExceptions="{x:Null}" RetriedExceptionsLogLevel="{x:Null}" sap2010:Annotation.AnnotationText="Retry Interval - Convert.ToInt32(in_Config(&quot;RPAP0164_eCamsFilterSearchRetryCount&quot;).ToString)" DisplayName="Retry Scope - eCams Process - Extract Repo Key" sap:VirtualizedContainerService.HintSize="574.6666666666666,1758.6666666666667" sap2010:WorkflowViewState.IdRef="RetryScope_3" NumberOfRetries="[Convert.ToInt32(in_Config(&quot;RPAP0164_eCamsFilterSearchRetryCount&quot;).ToString)]">
                     <ui:RetryScope.ActivityBody>
                       <ActivityAction>
