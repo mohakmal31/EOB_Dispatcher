@@ -88,7 +88,7 @@
       <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
     </sco:Collection>
   </TextExpression.ReferencesForImplementation>
-  <Sequence DisplayName="Copy_Config_File" sap:VirtualizedContainerService.HintSize="863.3333333333333,2529.3333333333335" sap2010:WorkflowViewState.IdRef="Sequence_1">
+  <Sequence sap2010:Annotation.AnnotationText="Copies a file from its original path to a destination folder with a specified file name, verifies the copied file exists at the new location, and outputs the destination path. Uses a retry scope to handle transient copy failures." DisplayName="Copy_Config_File" sap:VirtualizedContainerService.HintSize="863.3333333333333,2529.3333333333335" sap2010:WorkflowViewState.IdRef="Sequence_1">
     <Sequence.Variables>
       <Variable x:TypeArguments="x:Boolean" Name="FileExists" />
     </Sequence.Variables>
@@ -101,7 +101,7 @@
     <ui:RetryScope LogRetriedExceptions="{x:Null}" RetriedExceptionsLogLevel="{x:Null}" DisplayName="Retry Scope" sap:VirtualizedContainerService.HintSize="570,2164" sap2010:WorkflowViewState.IdRef="RetryScope_1">
       <ui:RetryScope.ActivityBody>
         <ActivityAction>
-          <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="536,1890.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence DisplayName="Action" sap:VirtualizedContainerService.HintSize="536,1890.6666666666667" sap2010:Annotation.AnnotationText="RetryScope action body. Logs the file being copied, builds the destination path, copies the file (throws SystemException on failure), and checks whether the copied file exists at the destination." sap2010:WorkflowViewState.IdRef="Sequence_2">
             <Sequence.Variables>
               <Variable x:TypeArguments="x:String" Name="strFileToCopy" />
             </Sequence.Variables>
@@ -149,7 +149,7 @@
             <ui:FileExistsX DisplayName="File Exists" Exists="[FileExists]" sap:VirtualizedContainerService.HintSize="502,167.33333333333334" sap2010:WorkflowViewState.IdRef="FileExistsX_1" Path="[strFileToCopy]" />
             <If Condition="[FileExists=True]" DisplayName="If File Exists Is True" sap:VirtualizedContainerService.HintSize="502,911.3333333333334" sap2010:WorkflowViewState.IdRef="If_1">
               <If.Then>
-                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,521.3333333333334" sap2010:WorkflowViewState.IdRef="Sequence_3">
+                <Sequence DisplayName="Then" sap:VirtualizedContainerService.HintSize="468,521.3333333333334" sap2010:Annotation.AnnotationText="File was successfully copied to the destination. Logs File Successfully Copied and the new path, then assigns out_NewCopiedFile to the destination path." sap2010:WorkflowViewState.IdRef="Sequence_3">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -168,7 +168,7 @@
                 </Sequence>
               </If.Then>
               <If.Else>
-                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,227.33333333333334" sap2010:WorkflowViewState.IdRef="Sequence_4">
+                <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,227.33333333333334" sap2010:Annotation.AnnotationText="File was NOT successfully copied (FileExists is False). Logs error File Not Copied; the CheckTrue condition will re-trigger the RetryScope action." sap2010:WorkflowViewState.IdRef="Sequence_4">
                   <sap:WorkflowViewStateService.ViewState>
                     <scg:Dictionary x:TypeArguments="x:String, x:Object">
                       <x:Boolean x:Key="IsExpanded">True</x:Boolean>

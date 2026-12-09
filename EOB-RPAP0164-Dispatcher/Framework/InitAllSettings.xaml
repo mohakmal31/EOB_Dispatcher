@@ -151,7 +151,7 @@
                       </Assign>
                     </If.Then>
                     <If.Else>
-                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,90.66666666666667" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                      <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,90.66666666666667" sap2010:Annotation.AnnotationText="The row Name column is empty or whitespace. Skip adding this entry to the config dictionary; no action taken." sap2010:WorkflowViewState.IdRef="Sequence_12">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsExpanded">True</x:Boolean>
@@ -195,7 +195,7 @@
           <ui:ReadRange Range="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[dt_Assets]" DisplayName="Read asset mappings from Settings" sap:VirtualizedContainerService.HintSize="540.6666666666666,120" sap2010:WorkflowViewState.IdRef="ReadRange_3" SheetName="Settings" WorkbookPath="[in_ConfigFile]" />
           <If Condition="[Not dt_Assets.Columns.Contains(&quot;Asset&quot;)]" DisplayName="Use Legacy Assets Sheet When Needed" sap:VirtualizedContainerService.HintSize="540.6666666666666,210" sap2010:WorkflowViewState.IdRef="If_LegacyAssetsSheet">
             <If.Then>
-              <Sequence DisplayName="Read Legacy Asset Mappings" sap:VirtualizedContainerService.HintSize="416,160" sap2010:WorkflowViewState.IdRef="Sequence_LegacyAssetMappings">
+              <Sequence DisplayName="Read Legacy Asset Mappings" sap:VirtualizedContainerService.HintSize="416,160" sap2010:Annotation.AnnotationText="The Settings sheet does not have an Asset column. Reads the legacy separate Assets sheet instead to load asset row definitions." sap2010:WorkflowViewState.IdRef="Sequence_LegacyAssetMappings">
                 <ui:ReadRange Range="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[dt_Assets]" DisplayName="Read range (Legacy Assets sheet)" sap:VirtualizedContainerService.HintSize="382,120" sap2010:WorkflowViewState.IdRef="ReadRange_LegacyAssets" SheetName="Assets" WorkbookPath="[in_ConfigFile]" />
               </Sequence>
             </If.Then>
@@ -216,7 +216,7 @@
                     </scg:Dictionary>
                   </sap:WorkflowViewStateService.ViewState>
                   <TryCatch.Try>
-                    <Sequence DisplayName="Get asset from Orchestrator" sap:VirtualizedContainerService.HintSize="468,344.6666666666667" sap2010:WorkflowViewState.IdRef="Sequence_11">
+                    <Sequence DisplayName="Get asset from Orchestrator" sap:VirtualizedContainerService.HintSize="468,344.6666666666667" sap2010:Annotation.AnnotationText="Retrieves the asset value from Orchestrator using GetRobotAsset and assigns it to out_Config under the row Name key." sap2010:WorkflowViewState.IdRef="Sequence_11">
                       <Sequence.Variables>
                         <Variable x:TypeArguments="x:Object" Name="AssetValue" />
                       </Sequence.Variables>
@@ -267,7 +267,7 @@
                             <Throw DisplayName="Throw AssetFailedToLoad Exception" Exception="[new Exception(&quot;Loading asset &quot; + Row(&quot;Asset&quot;).ToString + &quot; failed: &quot; + Exception.Message)]" sap:VirtualizedContainerService.HintSize="334,92" sap2010:WorkflowViewState.IdRef="Throw_1" />
                           </If.Then>
                           <If.Else>
-                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,90.66666666666667" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                            <Sequence DisplayName="Else" sap:VirtualizedContainerService.HintSize="416,90.66666666666667" sap2010:Annotation.AnnotationText="The row Name column is empty or whitespace. Asset retrieval failure can be silently ignored; no action taken." sap2010:WorkflowViewState.IdRef="Sequence_13">
                               <sap:WorkflowViewStateService.ViewState>
                                 <scg:Dictionary x:TypeArguments="x:String, x:Object">
                                   <x:Boolean x:Key="IsExpanded">True</x:Boolean>
