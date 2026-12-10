@@ -184,6 +184,7 @@
         <Sequence sap2010:Annotation.AnnotationText="Get from Orchestrator the values of assets listed in the Assets sheet." DisplayName="Get Orchestrator assets" sap:VirtualizedContainerService.HintSize="574.6666666666666,1007.3333333333334" sap2010:WorkflowViewState.IdRef="Sequence_6">
           <Sequence.Variables>
             <Variable x:TypeArguments="sd:DataTable" Name="dt_Assets" />
+            <Variable x:TypeArguments="sd:DataTable" Name="dt_AssetsSheet" />
           </Sequence.Variables>
           <sap:WorkflowViewStateService.ViewState>
             <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -279,6 +280,65 @@
                       </ActivityAction>
                     </Catch>
                   </TryCatch.Catches>
+                    </TryCatch>
+                  </If.Then>
+                </If>
+              </ActivityAction>
+            </ui:ForEachRow.Body>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:ForEachRow>
+          <ui:ReadRange Range="{x:Null}" WorkbookPathResource="{x:Null}" AddHeaders="True" DataTable="[dt_AssetsSheet]" DisplayName="Read asset values from Assets sheet" sap:VirtualizedContainerService.HintSize="540.6666666666666,120" sap2010:WorkflowViewState.IdRef="ReadRange_AssetsSheet_Dispatcher" SheetName="Assets" WorkbookPath="[in_ConfigFile]" />
+          <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[dt_AssetsSheet]" DisplayName="For each row - Get Assets from Assets Sheet" sap:VirtualizedContainerService.HintSize="540.6666666666666,900" sap2010:WorkflowViewState.IdRef="ForEachRow_AssetsSheet_Dispatcher">
+            <ui:ForEachRow.Body>
+              <ActivityAction x:TypeArguments="sd:DataRow">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="sd:DataRow" Name="assetRow" />
+                </ActivityAction.Argument>
+                <If Condition="[Not String.IsNullOrWhiteSpace(assetRow(&quot;Name&quot;).ToString) AndAlso Not String.IsNullOrWhiteSpace(assetRow(&quot;Asset&quot;).ToString)]" DisplayName="Process Assets sheet row" sap2010:WorkflowViewState.IdRef="If_AssetsSheet_Dispatcher">
+                  <If.Then>
+                    <TryCatch DisplayName="Try retrieving asset from Assets sheet" sap2010:WorkflowViewState.IdRef="TryCatch_AssetsSheet_Dispatcher">
+                      <TryCatch.Try>
+                        <Sequence DisplayName="Get asset from Orchestrator (Assets sheet)" sap2010:WorkflowViewState.IdRef="Sequence_AssetsSheet_Dispatcher">
+                          <Sequence.Variables>
+                            <Variable x:TypeArguments="x:Object" Name="AssetValueFromSheet" />
+                          </Sequence.Variables>
+                          <ui:GetRobotAsset AssetName="[assetRow(&quot;Asset&quot;).ToString]" CacheStrategy="None" DisplayName="Get Orchestrator asset - Assets Sheet" FolderPath="[assetRow(&quot;OrchestratorAssetFolder&quot;).ToString]" sap2010:WorkflowViewState.IdRef="GetRobotAsset_AssetsSheet_Dispatcher">
+                            <ui:GetRobotAsset.TimeoutMS>
+                              <InArgument x:TypeArguments="x:Int32" />
+                            </ui:GetRobotAsset.TimeoutMS>
+                            <ui:GetRobotAsset.Value>
+                              <OutArgument x:TypeArguments="x:Object">[AssetValueFromSheet]</OutArgument>
+                            </ui:GetRobotAsset.Value>
+                          </ui:GetRobotAsset>
+                          <Assign DisplayName="Assign asset value in Config" sap2010:WorkflowViewState.IdRef="Assign_AssetsSheet_Dispatcher">
+                            <Assign.To>
+                              <OutArgument x:TypeArguments="x:Object">[out_Config(assetRow("Name").ToString.Trim)]</OutArgument>
+                            </Assign.To>
+                            <Assign.Value>
+                              <InArgument x:TypeArguments="x:Object">[AssetValueFromSheet]</InArgument>
+                            </Assign.Value>
+                          </Assign>
+                        </Sequence>
+                      </TryCatch.Try>
+                      <TryCatch.Catches>
+                        <Catch x:TypeArguments="s:Exception" sap2010:WorkflowViewState.IdRef="Catch_AssetsSheet_Dispatcher">
+                          <ActivityAction x:TypeArguments="s:Exception">
+                            <ActivityAction.Argument>
+                              <DelegateInArgument x:TypeArguments="s:Exception" Name="Exception" />
+                            </ActivityAction.Argument>
+                            <If Condition="[Not String.IsNullOrWhiteSpace(assetRow(&quot;Name&quot;).ToString.Trim)]" DisplayName="If asset name is specified, but it cannot be retrieved" sap2010:WorkflowViewState.IdRef="If_AssetsSheet_Error_Dispatcher">
+                              <If.Then>
+                                <Throw DisplayName="Throw AssetFailedToLoad Exception" Exception="[new Exception(&quot;Loading asset &quot; + assetRow(&quot;Asset&quot;).ToString + &quot; failed: &quot; + Exception.Message)]" sap2010:WorkflowViewState.IdRef="Throw_AssetsSheet_Dispatcher" />
+                              </If.Then>
+                            </If>
+                          </ActivityAction>
+                        </Catch>
+                      </TryCatch.Catches>
                     </TryCatch>
                   </If.Then>
                 </If>
