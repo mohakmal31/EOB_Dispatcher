@@ -905,9 +905,11 @@
                               </Assign>
                               <TryCatch DisplayName="Try Catch - Take Screenshot" sap:VirtualizedContainerService.HintSize="438.6666666666667,354" sap2010:WorkflowViewState.IdRef="TryCatch_TakeScreenshot_Dispatcher">
                                 <TryCatch.Try>
-                                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="TakeScreenshot - Dispatcher" sap:VirtualizedContainerService.HintSize="400,145.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_TakeScreenshot_Dispatcher" UnSafe="False" WorkflowFileName="Framework\TakeScreenshot.xaml">
-                                    <InArgument x:TypeArguments="x:String" x:Key="in_Folder">[System.IO.Path.Combine(in_Config(&quot;ScreenshotFolderPath&quot;).ToString, &quot;Dispatcher&quot;)]</InArgument>
-                                    <InOutArgument x:TypeArguments="x:String" x:Key="io_FilePath">[eCamsScreenshotPath]</InOutArgument>
+                                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="TakeScreenshot - Dispatcher" sap:VirtualizedContainerService.HintSize="400,177.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_TakeScreenshot_Dispatcher" UnSafe="False" WorkflowFileName="Framework\TakeScreenshot.xaml">
+                                    <ui:InvokeWorkflowFile.Arguments>
+                                      <InArgument x:TypeArguments="x:String" x:Key="in_Folder">[System.IO.Path.Combine(in_Config(&quot;ScreenshotFolderPath&quot;).ToString, &quot;Dispatcher&quot;)]</InArgument>
+                                      <InOutArgument x:TypeArguments="x:String" x:Key="io_FilePath">[eCamsScreenshotPath]</InOutArgument>
+                                    </ui:InvokeWorkflowFile.Arguments>
                                   </ui:InvokeWorkflowFile>
                                 </TryCatch.Try>
                                 <TryCatch.Catches>
