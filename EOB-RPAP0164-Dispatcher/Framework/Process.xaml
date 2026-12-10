@@ -740,7 +740,7 @@
           <InArgument x:TypeArguments="sd:DataTable">[new DataTable]</InArgument>
         </Assign.Value>
       </Assign>
-      <ui:BuildDataTable DataTable="[logsDT]" DisplayName="Build Data Table" sap:VirtualizedContainerService.HintSize="434,82.66666666666667" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;DateTime&quot; msdata:Caption=&quot;&quot; minOccurs=&quot;0&quot;&gt;&#xA;                  &lt;xs:simpleType&gt;&#xA;                    &lt;xs:restriction base=&quot;xs:string&quot;&gt;&#xA;                      &lt;xs:maxLength value=&quot;100&quot; /&gt;&#xA;                    &lt;/xs:restriction&gt;&#xA;                  &lt;/xs:simpleType&gt;&#xA;                &lt;/xs:element&gt;&#xA;                &lt;xs:element name=&quot;TCN&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Repo_x0020_Key&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Successfully_x0020_Uploaded_x0020_To_x0020_Orchestrator_x0020_Queues&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Comments&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;&lt;/NewDataSet&gt;" />
+      <ui:BuildDataTable DataTable="[logsDT]" DisplayName="Build Data Table" sap:VirtualizedContainerService.HintSize="434,82.66666666666667" sap2010:WorkflowViewState.IdRef="BuildDataTable_1" TableInfo="&lt;NewDataSet&gt;&#xA;  &lt;xs:schema id=&quot;NewDataSet&quot; xmlns=&quot;&quot; xmlns:xs=&quot;http://www.w3.org/2001/XMLSchema&quot; xmlns:msdata=&quot;urn:schemas-microsoft-com:xml-msdata&quot;&gt;&#xA;    &lt;xs:element name=&quot;NewDataSet&quot; msdata:IsDataSet=&quot;true&quot; msdata:MainDataTable=&quot;TableName&quot; msdata:UseCurrentLocale=&quot;true&quot;&gt;&#xA;      &lt;xs:complexType&gt;&#xA;        &lt;xs:choice minOccurs=&quot;0&quot; maxOccurs=&quot;unbounded&quot;&gt;&#xA;          &lt;xs:element name=&quot;TableName&quot;&gt;&#xA;            &lt;xs:complexType&gt;&#xA;              &lt;xs:sequence&gt;&#xA;                &lt;xs:element name=&quot;DateTime&quot; msdata:Caption=&quot;&quot; minOccurs=&quot;0&quot;&gt;&#xA;                  &lt;xs:simpleType&gt;&#xA;                    &lt;xs:restriction base=&quot;xs:string&quot;&gt;&#xA;                      &lt;xs:maxLength value=&quot;100&quot; /&gt;&#xA;                    &lt;/xs:restriction&gt;&#xA;                  &lt;/xs:simpleType&gt;&#xA;                &lt;/xs:element&gt;&#xA;                &lt;xs:element name=&quot;TCN&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Repo_x0020_Key&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Successfully_x0020_Uploaded_x0020_To_x0020_Orchestrator_x0020_Queues&quot; msdata:Caption=&quot;&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;                &lt;xs:element name=&quot;Comments&quot; msdata:Caption=&quot;Comments&quot; type=&quot;xs:string&quot; minOccurs=&quot;0&quot; /&gt;&#xA;              &lt;/xs:sequence&gt;&#xA;            &lt;/xs:complexType&gt;&#xA;          &lt;/xs:element&gt;&#xA;        &lt;/xs:choice&gt;&#xA;      &lt;/xs:complexType&gt;&#xA;    &lt;/xs:element&gt;&#xA;  &lt;/xs:schema&gt;&#xA;&lt;/NewDataSet&gt;" />
     </Sequence>
     <e:Navigate_To_Resolve_Claims DisplayName="Navigate To Resolve Claims" sap:VirtualizedContainerService.HintSize="715.3333333333334,124" sap2010:WorkflowViewState.IdRef="Navigate_To_Resolve_Claims_4" in_eCamsHCEUrl="[in_Config(&quot;RPAP0164_HCE_Url&quot;).ToString]" />
     <ui:ForEachRow ColumnNames="{x:Null}" CurrentIndex="{x:Null}" DataTable="[eCamsDT]" DisplayName="For Each Row in Data Table" sap:VirtualizedContainerService.HintSize="715.3333333333334,5960.666666666667" sap2010:WorkflowViewState.IdRef="ForEachRow_2">
@@ -754,6 +754,7 @@
               <Variable x:TypeArguments="x:String" Name="extractedRepoKeyECams" />
               <Variable x:TypeArguments="x:String" Name="currentTCN" />
               <Variable x:TypeArguments="x:String" Name="eCamsProcessError" />
+              <Variable x:TypeArguments="x:String" Name="eCamsScreenshotPath" />
             </Sequence.Variables>
             <sap:WorkflowViewStateService.ViewState>
               <scg:Dictionary x:TypeArguments="x:String, x:Object">
@@ -796,6 +797,14 @@
                   <Assign sap2010:Annotation.AnnotationText="Resets the eCams error capture variable at the start of each TCN iteration so stale errors from previous iterations do not carry over." DisplayName="Reset eCamsProcessError" sap:VirtualizedContainerService.HintSize="574.6666666666666,117.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_ResetECamsError">
                       <Assign.To>
                         <OutArgument x:TypeArguments="x:String">[eCamsProcessError]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[""]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <Assign DisplayName="Reset eCamsScreenshotPath" sap:VirtualizedContainerService.HintSize="574.6666666666666,117.33333333333333" sap2010:WorkflowViewState.IdRef="Assign_ResetScreenshotPath">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[eCamsScreenshotPath]</OutArgument>
                       </Assign.To>
                       <Assign.Value>
                         <InArgument x:TypeArguments="x:String">[""]</InArgument>
@@ -894,7 +903,26 @@
                                   <InArgument x:TypeArguments="x:String">[exception.Message]</InArgument>
                                 </Assign.Value>
                               </Assign>
+                              <TryCatch DisplayName="Try Catch - Take Screenshot" sap:VirtualizedContainerService.HintSize="438.6666666666667,354" sap2010:WorkflowViewState.IdRef="TryCatch_TakeScreenshot_Dispatcher">
+                                <TryCatch.Try>
+                                  <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" DisplayName="TakeScreenshot - Dispatcher" sap:VirtualizedContainerService.HintSize="400,145.33333333333334" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_TakeScreenshot_Dispatcher" UnSafe="False" WorkflowFileName="Framework\TakeScreenshot.xaml">
+                                    <InArgument x:TypeArguments="x:String" x:Key="in_Folder">[System.IO.Path.Combine(in_Config(&quot;ScreenshotFolderPath&quot;).ToString, &quot;Dispatcher&quot;)]</InArgument>
+                                    <InOutArgument x:TypeArguments="x:String" x:Key="io_FilePath">[eCamsScreenshotPath]</InOutArgument>
+                                  </ui:InvokeWorkflowFile>
+                                </TryCatch.Try>
+                                <TryCatch.Catches>
+                                  <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="404.6666666666667,23.333333333333332" sap2010:WorkflowViewState.IdRef="Catch_TakeScreenshot_Dispatcher">
+                                    <ActivityAction x:TypeArguments="s:Exception">
+                                      <ActivityAction.Argument>
+                                        <DelegateInArgument x:TypeArguments="s:Exception" Name="exception" />
+                                      </ActivityAction.Argument>
+                                      <ui:LogMessage DisplayName="Log Message - Screenshot Failed" sap:VirtualizedContainerService.HintSize="382,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_ScreenshotFailed" Level="Warn" Message="[&quot;Failed to take dispatcher screenshot: &quot; + exception.Message]" />
+                                    </ActivityAction>
+                                  </Catch>
+                                </TryCatch.Catches>
+                              </TryCatch>
                               <ui:LogMessage DisplayName="Log Message" sap:VirtualizedContainerService.HintSize="438.6666666666667,176.66666666666666" sap2010:WorkflowViewState.IdRef="LogMessage_29" Level="Warn" Message="[&quot;Application Error ecountered during Filter Search &amp; Key Extraction&quot;]" />
+                              <Delay DisplayName="Delay - Wait Before Retry Navigation" Duration="00:00:03" sap:VirtualizedContainerService.HintSize="438.6666666666667,57.333333333333336" sap2010:WorkflowViewState.IdRef="Delay_RetryNavigation" />
                                     <TryCatch DisplayName="Try Catch - Navigate Back To Resolve Claims" sap:VirtualizedContainerService.HintSize="438.6666666666667,354" sap2010:WorkflowViewState.IdRef="TryCatch_5">
                                       <TryCatch.Try>
                                         <e:Navigate_To_Resolve_Claims DisplayName="Navigate To Resolve Claims" sap:VirtualizedContainerService.HintSize="400,92" sap2010:WorkflowViewState.IdRef="Navigate_To_Resolve_Claims_2" in_eCamsHCEUrl="[in_Config(&quot;RPAP0164_HCE_Url&quot;).ToString]" />
@@ -1295,7 +1323,7 @@
                           <InArgument x:TypeArguments="x:String">[in_Config("RPAP0164_FailedUploadToOrchestratorQueueMessage").ToString]</InArgument>
                         </Assign.Value>
                       </Assign>
-                      <ui:AddDataRow DataRow="{x:Null}" sap2010:Annotation.AnnotationText="adds to logsDT in memory" ArrayRow="[{DateTime.Now.ToString,currentTCN,extractedRepoKeyECams,&quot;False&quot;,If(Not String.IsNullOrEmpty(eCamsProcessError),eCamsProcessError,exception.Message)}]" DataTable="[logsDT]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="434,254" sap2010:WorkflowViewState.IdRef="AddDataRow_3">
+                      <ui:AddDataRow DataRow="{x:Null}" sap2010:Annotation.AnnotationText="adds to logsDT in memory" ArrayRow="[{DateTime.Now.ToString,currentTCN,extractedRepoKeyECams,&quot;False&quot;,If(Not String.IsNullOrEmpty(eCamsProcessError),eCamsProcessError,exception.Message) + If(Not String.IsNullOrEmpty(eCamsScreenshotPath), &quot; | Screenshot: &quot; + eCamsScreenshotPath, &quot;&quot;)}]" DataTable="[logsDT]" DisplayName="Add Data Row" sap:VirtualizedContainerService.HintSize="434,254" sap2010:WorkflowViewState.IdRef="AddDataRow_3">
                         <sap:WorkflowViewStateService.ViewState>
                           <scg:Dictionary x:TypeArguments="x:String, x:Object">
                             <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
