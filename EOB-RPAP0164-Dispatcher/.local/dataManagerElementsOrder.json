@@ -143,6 +143,8 @@
       "Path": "Framework/Process.xaml",
       "SortBy": 0,
       "VariablesSectionElementsOrder": [
+        "eCamsProcessError&Sequence_2",
+        "eCamsScreenshotPath&Sequence_2",
         "tempFileName&Sequence_1",
         "eCamsDT&Sequence_1",
         "vSearchedTCN&Sequence_1",
